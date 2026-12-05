@@ -464,6 +464,80 @@ footer .mark{align-items:flex-start}footer .mark b{color:#fff}footer .mark i{col
   .hbtn{padding:14px 22px}
 }
 @media (prefers-reduced-motion:reduce){.h3d-letters span,.h3d-kick,.h3d-by,.h3d-lede,.h3d-cta{opacity:1!important;transform:none!important}}
+/* ---------- v9: 3D story ---------- */
+.s3d{height:440vh;z-index:1;color:var(--cream)}
+.s3d .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 60% 40%,#4a1820 0%,#2c0d12 45%,#16060a 100%)}
+.s3d canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block}
+.s3d.nogl .stick{background:radial-gradient(120% 90% at 60% 40%,#6a2530,#2c0d12 60%)}
+.s3d-word{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
+.s3d-word span{grid-area:1/1;font-family:var(--display);font-weight:300;font-size:clamp(100px,23vw,390px);line-height:1;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(240,220,182,.3);opacity:0;transform:translateY(50px) scale(.94);transition:opacity 1s var(--ease),transform 1.3s var(--ease),letter-spacing 1.6s var(--ease)}
+.s3d-word span.on{opacity:1;transform:none;letter-spacing:.12em}
+.pearls{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pearls i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0%,#f6e8c8 18%,#d9b77e 50%,#7a5320 100%);box-shadow:0 0 18px rgba(240,210,150,.35),0 6px 14px rgba(0,0,0,.4);will-change:transform}
+.pearls i.pin::after{content:"";position:absolute;left:50%;top:50%;width:1.5px;height:calc(var(--s)*2.6);background:linear-gradient(#efe9dd,#9b958a);transform:translateX(-50%) rotate(28deg);transform-origin:top;z-index:-1}
+.pearls i.far{filter:blur(1.6px);opacity:.7}
+.s3d-copy{position:absolute;z-index:4;left:max(20px,6vw);top:50%;width:min(440px,40vw);height:0}
+.s3d-copy::before{content:"";position:absolute;left:-20vw;right:-12vw;top:-45vh;height:90vh;background:radial-gradient(closest-side,rgba(18,5,8,.82),rgba(18,5,8,.4) 60%,transparent);z-index:-1;pointer-events:none}
+.s3d-copy article{position:absolute;left:0;right:0;top:0;transform:translateY(calc(-50% + 34px));opacity:0;transition:opacity .8s var(--ease),transform 1s var(--ease);pointer-events:none}
+.s3d-copy article.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.s3d-copy .lbl{color:#d9b77e}
+.s3d-copy h2{font-family:var(--display);font-weight:300;font-size:clamp(38px,4.6vw,68px);line-height:1;margin:14px 0 16px;color:var(--cream);text-wrap:balance;text-shadow:0 4px 30px rgba(12,3,5,.7)}
+.s3d-copy p{text-shadow:0 2px 16px rgba(12,3,5,.8)}
+.s3d-copy h2 em{color:#e8cf9e}
+.s3d-copy p{color:rgba(246,240,230,.78);font-size:16px;margin:0 0 24px;max-width:38ch}
+.s3d-prog{position:absolute;z-index:4;right:max(20px,4vw);top:50%;transform:translateY(-50%);display:grid;gap:12px}
+.s3d-prog i{width:2px;height:30px;background:rgba(246,240,230,.2);display:block;transition:background .4s,height .4s}
+.s3d-prog i.on{background:#d9b77e;height:56px}
+.s3d-cap{position:absolute;z-index:4;left:0;right:0;bottom:22px;text-align:center;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:rgba(246,240,230,.5)}
+@media (max-width:760px){
+  .s3d-copy{left:20px;right:20px;width:auto;top:auto;bottom:118px;height:0}
+  .s3d-copy::before{left:-20px;right:-20px;top:-260px;height:420px;background:linear-gradient(transparent,rgba(18,5,8,.75) 40%)}
+  .s3d-copy article{top:auto;bottom:0;transform:translateY(30px)}.s3d-copy article.on{transform:none}
+  .s3d-copy h2{font-size:34px;margin:10px 0 10px}.s3d-copy p{font-size:14px;margin-bottom:16px}.s3d-prog{right:10px;gap:8px}.s3d-cap{display:none}
+}
+/* boutique rail */
+.rot{height:300vh;z-index:1}
+.rot .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 50% 15%,#f3ebdd,var(--mocha) 60%,#d9c9ae);display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2vh,22px)}
+.rot .sh{margin-bottom:0}
+.rot-stage{position:relative;height:min(62vh,580px);perspective:1500px;perspective-origin:50% 0%}
+.rot-ring{--cw:clamp(150px,17vw,230px);position:absolute;left:50%;top:40px;transform-style:preserve-3d;transform:translateZ(calc(var(--R,600px)*-1)) rotateX(-7deg) rotateY(var(--ang,0deg))}
+.rot-rail{position:absolute;left:calc(var(--R,600px)*-1);top:calc(var(--R,600px)*-1 - 16px);width:calc(var(--R,600px)*2);height:calc(var(--R,600px)*2);border-radius:50%;border:3px solid #8a5a2b;box-shadow:0 0 0 1px rgba(217,183,126,.7),0 0 30px rgba(138,90,43,.25);transform:rotateX(90deg)}
+.rcard{position:absolute;left:calc(var(--cw)/-2);top:0;width:var(--cw);padding:0;background:none;border:0;color:var(--ivory);text-align:left;transform:rotateY(calc(var(--i)*var(--step,30deg))) translateZ(var(--R,600px));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rcard .hook{display:block;width:62%;margin:-18px auto 0;height:auto;position:relative;z-index:1}
+.rcard figure{margin:-3px 0 0;aspect-ratio:4/5;overflow:hidden;background:var(--bg3);box-shadow:0 22px 40px -20px rgba(47,28,31,.55);transform:rotateZ(var(--sw,0deg));transform-origin:50% -24px;transition:box-shadow .4s}
+.rcard img{width:100%;height:100%;object-fit:cover;display:block}
+.rcard b{display:block;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.1;margin-top:10px}
+.rcard small{color:var(--burg)}
+.rcard.front figure{box-shadow:0 34px 60px -20px rgba(114,47,55,.6),0 0 0 1px rgba(201,164,108,.6)}
+.rot-now{text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);min-height:1.4em}
+@media (max-width:760px){.rot-ring{--cw:42vw}.rot-stage{perspective:1000px;height:58vh}}
+/* the 3D shawl buddy */
+.buddy{position:fixed;right:20px;bottom:24px;z-index:35;display:flex;align-items:flex-end;gap:12px;pointer-events:none;opacity:0;transform:translateX(30px) scale(.92);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.buddy.on{opacity:1;transform:none}
+.buddy.on .buddy-orb{pointer-events:auto}
+.buddy-orb{position:relative;width:116px;height:220px;border-radius:58px 58px 20px 20px;overflow:hidden;border:1px solid rgba(201,164,108,.6);background:radial-gradient(120% 80% at 50% 30%,#5a1d26,#2a0c11 75%);box-shadow:0 24px 50px -18px rgba(29,8,11,.6),inset 0 0 0 4px rgba(246,240,230,.06);padding:0;cursor:pointer;transition:transform .4s var(--ease)}
+.buddy-orb:hover{transform:translateY(-5px)}
+.buddy-orb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.buddy-glint{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);animation:glint 5s ease-in-out infinite;pointer-events:none}
+@keyframes glint{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.buddy-tip{background:var(--cream);color:var(--ivory);border:1px solid var(--line);padding:10px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 12px 30px -12px rgba(47,28,31,.35);max-width:200px;opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease);margin-bottom:36px}
+.buddy.say .buddy-tip{opacity:1;transform:none}
+.buddy-hi{display:block;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.buddy-tip b{display:block;font-family:var(--display);font-weight:500;font-size:17px;line-height:1.1}
+.buddy-tip small{color:var(--burg);font-size:12px}
+.buddy.nogl .buddy-orb{background:linear-gradient(90deg,#3a1117,#c9a46c 50%,#3a1117)}
+@media (max-width:1100px){.buddy{right:12px;bottom:24px}.buddy-orb{width:62px;height:100px;border-radius:31px 31px 12px 12px}.buddy-tip{margin-bottom:10px;max-width:170px}}
+@media (max-width:760px){.buddy{bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}}
+/* silk-wave headings + 3D unfold reveal */
+body.waving .sh h2,body.waving .story h2,body.waving .s3d-copy h2{filter:url(#silkwave)}
+.rv.pre{opacity:0;transform:perspective(1100px) rotateX(14deg) translate3d(0,50px,-30px);transform-origin:50% 0}
+.rv.in{opacity:1;transform:none;transition:opacity 1.1s var(--ease),transform 1.3s var(--ease)}
+.ownerlink{background:none;border:0;color:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer;opacity:.8}
+.tcard{border:1px solid var(--line);padding:14px;display:grid;gap:10px}
+.srow{grid-template-columns:56px minmax(0,1fr) 130px}.srow .acts{grid-column:2/-1}
+@media (max-width:640px){.srow{grid-template-columns:56px minmax(0,1fr)}.srow .pr,.srow .acts{grid-column:2}}
+.pth{font-family:var(--display);font-weight:400;font-size:22px;margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){.s3d,.rot{height:auto}.s3d .stick,.rot .stick{position:relative;height:auto;min-height:100vh}.buddy-glint{display:none}}
 /* ---------- opening animation ---------- */
 #intro{position:fixed;inset:0;z-index:100;cursor:pointer;overflow:hidden}
 #intro .ly{position:absolute;left:0;right:0;top:0;height:100%;transition:transform 1.15s cubic-bezier(.76,0,.24,1)}
@@ -630,38 +704,34 @@ function renderPage(){
     '<button class="ico hide-m" id="wishbtn" data-act="wishOpen" aria-label="Wishlist">'+SV.heart+'<span class="n" id="wishn" data-z="'+(wish.length?0:1)+'">'+wish.length+'</span></button>'+
     '<button class="ico" id="bagbtn" data-act="bag" aria-label="Open bag">'+SV.bag+'<span class="n" id="bagn" data-z="'+(t.count?0:1)+'">'+t.count+'</span></button></div></div></header>';
   if(draft&&ui.dirty&&!ui.studio)h+='<div class="wrap" style="padding-block:12px"><div class="banner"><span>You are previewing unpublished changes. Customers still see the last published version.</span><span class="ctas"><button class="btn small line" data-act="discard">Discard</button><button class="btn small gold" data-act="publish">Publish changes</button></span></div></div>';
-  h+='<main id="top">';
+  h+='<main id="top"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="silkwave" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap id="silkdisp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
   h+=heroHtml(s,name,wa);
+  h+=story3dHtml(s);
   // categories
   var catList=[];v.products.forEach(function(p){if(p.category&&!catList.some(function(c){return c.k===p.category})&&imgsOf(p)[0])catList.push({k:p.category,img:imgsOf(p)[0]})});
   if(catList.length>1)h+='<section class="cats"><div class="wrap"><div class="sh rv" style="justify-content:center;text-align:center"><div><span class="lbl">Shop by style</span><h2>Find your <em>fabric</em></h2></div></div><div class="crow rv">'+
     catList.map(function(c){var n=v.products.filter(function(p){return p.category===c.k}).length;return '<button class="cat" data-act="cat" data-v="'+esc(c.k)+'" data-jump="1"><span class="ring"><span>'+img(c.img,c.k)+'</span></span><b>'+esc(c.k)+'</b><small>'+n+' style'+(n>1?'s':'')+'</small></button>'}).join("")+'</div></div></section>';
-  // arch unveil
-  var sc=safeImg(s.sceneImg);
-  h+='<section class="scene" id="unveil" aria-label="The drape"><div class="stick"><div class="big" aria-hidden="true"><span>'+esc(name)+'</span></div><div class="ghost" aria-hidden="true"></div>'+
-    '<div class="win">'+(sc?img(sc,"Zanaah hijab"):'<canvas class="archgl" aria-hidden="true"></canvas>')+'<div class="say"><span class="lbl">The '+esc(name)+' drape</span><b>Soft.</b><b>Comfortable.</b><b>Easy to style.</b></div></div><div class="hint" aria-hidden="true">Scroll to unveil<i></i></div></div></section>';
   // houses
   var houses=[{k:"MOJA",d:s.mojaText||"Premium jersey hijabs. Stretchy, breathable and pin-free.",img:s.mojaImg},{k:"ZERA",d:s.zeraText||"Exclusive organza shimmer and satin for days that deserve a little light.",img:s.zeraImg}];
   h+='<section class="houses" id="houses"><div class="wrap"><div class="sh rv"><div><span class="lbl">Our houses</span><h2>Two collections, <em>one feeling</em></h2></div><p>Everyday comfort in MOJA jersey, quiet shine in ZERA. Each piece is folded, packed and shipped by hand.</p></div><div class="grid2">'+
     houses.map(function(x){return '<button class="house rv" data-act="cat" data-v="'+x.k+'" data-jump="1">'+img(x.img,x.k+" collection")+'<span class="in"><span class="nm">'+x.k+'</span><span class="ds">'+esc(x.d)+'</span><span class="go">Shop '+x.k+' →</span></span></button>'}).join("")+'</div></div></section>';
+  // arch unveil
+  var sc=safeImg(s.sceneImg);
+  h+='<section class="scene" id="unveil" aria-label="The drape"><div class="stick"><div class="big" aria-hidden="true"><span>'+esc(name)+'</span></div><div class="ghost" aria-hidden="true"></div>'+
+    '<div class="win">'+(sc?img(sc,"Zanaah hijab"):'<canvas class="archgl" aria-hidden="true"></canvas>')+'<div class="say"><span class="lbl">The '+esc(name)+' drape</span><b>Soft.</b><b>Comfortable.</b><b>Easy to style.</b></div></div><div class="hint" aria-hidden="true">Scroll to unveil<i></i></div></div></section>';
   // shop
   h+='<section class="shop" id="shop"><div class="wrap"><div class="sh rv"><div><span class="lbl">The edit</span><h2>Shop <em>hijabs</em></h2></div><div class="chips" role="group" aria-label="Filter" id="chips">'+chipsHtml()+'</div></div>'+
     '<div class="toolbar"><label class="srch">'+SV.search+'<input type="search" id="q" placeholder="Search hijabs, colours…" value="'+esc(ui.q||"")+'" aria-label="Search the shop"></label><span class="rescount" id="rescount"></span>'+
     '<select class="sort" id="sort" aria-label="Sort"><option value="">Featured</option><option value="lo"'+(ui.sort==="lo"?' selected':'')+'>Price: low to high</option><option value="hi"'+(ui.sort==="hi"?' selected':'')+'>Price: high to low</option><option value="az"'+(ui.sort==="az"?' selected':'')+'>Name: A to Z</option></select></div>'+
     '<div id="grid"></div></div></section>';
-  // hanging line
-  var hung=v.products.filter(function(p){return imgsOf(p).length});
-  if(hung.length>2)h+='<section class="hl" id="line"><div class="stick"><div class="wrap"><div class="sh"><div><span class="lbl">Fresh off the line</span><h2>Every shade, <em>every mood</em></h2></div><p>Keep scrolling and the line moves with you. Tap any hijab to see it up close.</p></div></div>'+
-    '<div class="rail"><div class="track"><svg class="cord" aria-hidden="true"><path/></svg>'+hung.map(function(p){return '<button class="hcard" data-act="view" data-id="'+esc(p.id)+'" aria-label="View '+esc(p.name)+'"><span class="peg"></span><figure>'+img(imgsOf(p)[0],p.name)+'</figure><b>'+esc(p.name)+'</b><small>'+money(p.price)+(p.inStock?'':' · Sold out')+'</small></button>'}).join("")+'</div></div><div class="prog"><i></i></div></div></section>';
-  // promise
-  h+='<section class="promise" aria-label="Why Zanaah"><div class="wrap">'+
-    [["soft","Soft","Fabrics that feel kind on skin, all day."],["comfort","Comfortable","Breathable weaves for heat and long days."],["style","Easy to style","Drapes in seconds, holds without fuss."],["ship","Ships across India","Packed with care and sent to your door."]].map(function(x){return '<div class="rv">'+ICON[x[0]]+'<b>'+x[1]+'</b><span>'+x[2]+'</span></div>'}).join("")+'</div></section>';
+  // boutique rail
+  h+=railHtml(v);
   // story
   h+='<section class="story" id="story"><div class="wrap"><figure class="rv">'+img(s.storyImg,"Sana, founder of Zanaah")+'</figure><div class="rv"><span class="lbl">Our story</span><h2>'+fmtHead(s.storyTitle||"Chosen by Sana, worn every day")+'</h2>'+
     String(s.story||"").split(/\n+/).filter(Boolean).map(function(p,i){return i?'<p>'+esc(p)+'</p>':'<p class="fill">'+esc(p).split(" ").map(function(w){return '<w>'+w+'</w>'}).join(" ")+'</p>'}).join("")+'<div class="sig">'+esc(s.signature||"Sana")+'</div></div></div></section>';
   // how
   h+='<section class="how" id="how"><div class="wrap"><div class="sh rv"><div><span class="lbl">How to order</span><h2>Four easy <em>steps</em></h2></div><p>No account needed. You pay by UPI and we confirm your order personally.</p></div><div class="steps rv">'+
-    [["Pick your pieces","Add hijabs to your bag and choose a colour."],["Share your details","Name, phone and delivery address."],["Scan and pay","Use the UPI QR at checkout with any UPI app."],["Send us the order","Send the order message and your payment screenshot on "+(wa?"WhatsApp":"Instagram")+"."]].map(function(x,i){return '<div><i>0'+(i+1)+'</i><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div></div></section>';
+    stepsOf(s).map(function(x,i){return '<div><i>'+String(i+1).padStart(2,"0")+'</i><b>'+esc(x.t)+'</b><span>'+esc(x.d)+'</span></div>'}).join("")+'</div></div></section>';
   // ig
   var igImgs=v.products.filter(function(p){return imgsOf(p)[0]}).slice(0,6);
   if(ig&&igImgs.length)h+='<section class="ig"><div class="wrap"><div class="sh rv"><div><span class="lbl">On Instagram</span><h2>@'+esc(s.instagram)+'</h2></div><a class="btn line" href="'+esc(ig)+'" target="_blank" rel="noopener">Follow us</a></div><div class="igrow rv">'+igImgs.map(function(p){return '<a href="'+esc(ig)+'" target="_blank" rel="noopener" aria-label="'+esc(p.name)+' on Instagram">'+img(imgsOf(p)[0],p.name)+'</a>'}).join("")+'</div></div></section>';
@@ -669,7 +739,7 @@ function renderPage(){
   h+='<footer><div class="wrap"><div><a class="mark" href="#top"><b>'+esc(name)+'</b><i>'+esc(s.byline||"")+'</i></a><p style="max-width:36ch;margin-top:16px">'+esc(s.tagline||"")+'. Soft, comfortable and easy to style. Ships across India.</p></div>'+
     '<div><h4>Shop</h4><a href="#shop">All hijabs</a><a href="#houses">MOJA jersey</a><a href="#houses">ZERA shimmer &amp; satin</a><a href="#how">How to order</a></div>'+
     '<div><h4>Contact</h4>'+(wa?'<a href="'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp +'+esc(waNum())+'</a>':'')+(ig?'<a href="'+esc(ig)+'" target="_blank" rel="noopener">Instagram @'+esc(s.instagram)+'</a>':'')+'<a href="#how">Payments by UPI</a></div>'+
-    '<div class="fine"><span>© '+new Date().getFullYear()+' '+esc(s.payee||"Zanaah Clothing")+'</span><span>Made with care in India</span></div></div></footer>';
+    '<div class="fine"><span>© '+new Date().getFullYear()+' '+esc(s.payee||"Zanaah Clothing")+'</span><span>Made with care in India'+(canEdit||(window.claude&&window.claude.use)?'':'<span class="ownerlink-wrap"> · <button class="ownerlink" data-act="ownerLogin">Owner login</button></span>')+'</span></div></div></footer>';
   h+='<nav class="bnav" aria-label="Quick links"><a href="#top">'+SV.home+'Home</a><a href="#shop">'+SV.grid+'Shop</a><button data-act="search">'+SV.search+'Search</button><button data-act="wishOpen">'+SV.heart+'Saved<span class="n" id="wishn2" data-z="'+(wish.length?0:1)+'">'+wish.length+'</span></button><button data-act="bag">'+SV.bag+'Bag<span class="n" id="bagn2" data-z="'+(t.count?0:1)+'">'+t.count+'</span></button></nav>';
   app.innerHTML=h;
   renderGrid(true);
@@ -720,7 +790,7 @@ var VS='attribute vec2 a;uniform float t,seed,width,twist,scroll,vert;uniform ve
 'float z=0.9*cos(u*2.0+t*0.27+s*1.7)+off.z;vec3 c=vec3(x+off.x,y,z);'+
 'float th=u*twist+t*0.22+s+scroll*2.2;vec3 sd=vec3(0.0,cos(th),sin(th));vec3 nr=vec3(0.0,-sin(th),cos(th));'+
 'float rip=0.07*sin(v*5.0+u*13.0-t*1.3+s)+0.035*sin(v*11.0-u*8.0+t*0.8);'+
-'vec2 q=c.xy+sd.xy*v*width-mouse*vec2(3.6,2.0);float d=length(q);rip+=(1.0-vert)*0.22*exp(-d*d*1.4)*sin(d*6.0-t*3.5);'+
+'vec2 q=c.xy+sd.xy*v*width-mouse*vec2(3.6,2.0);float d=length(q);rip+=(1.0-vert)*0.22*exp(-d*d*1.4)*sin(d*6.0-t*3.5);rip*=clamp(width*3.0,0.0,1.0);'+
 'vec3 r=c+sd*(v*width)+nr*rip;return vert>0.5?vec3(r.y+off.x,-(r.x-off.x),r.z):r;}'+
 'void main(){float u=a.x,v=a.y,e=0.0025;vec3 p=P(u,v);vec3 pu=P(u+e,v)-p;vec3 pv=P(u,v+0.02)-p;'+
 'vN=normalize(cross(pu,pv));vT=normalize(pu);vP=p;vUV=a;gl_Position=proj*view*vec4(p,1.0);}';
@@ -770,7 +840,7 @@ function Silk(cv,scene){
   var U={};["t","seed","width","twist","scroll","vert","off","mouse","proj","view","col","col2","spec","sparkle","reveal","cam","fringe"].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   this.gl=gl;this.U=U;this.n=idx.length;this.ok=true;
-  if(!SM.on){SM.on=true;window.addEventListener("mousemove",function(e){SM.tx=e.clientX/window.innerWidth*2-1;SM.ty=-(e.clientY/window.innerHeight*2-1)},{passive:true})}
+  if(!SM.on){SM.on=true;window.addEventListener("mousemove",function(e){SM.moved=1;SM.tx=e.clientX/window.innerWidth*2-1;SM.ty=-(e.clientY/window.innerHeight*2-1)},{passive:true})}
   var me=this;
   if("IntersectionObserver" in window){this.io=new IntersectionObserver(function(es){me.vis=es[0].isIntersecting;if(me.vis)me.play()});this.io.observe(cv)}
   document.addEventListener("visibilitychange",function(){if(!document.hidden)me.play()});
@@ -792,17 +862,19 @@ Silk.prototype.draw=function(now){
 var heroSilk=null,archSilk=null,heroStart=0;
 function heroGo(){if(!heroStart)heroStart=performance.now();var h=app.querySelector(".h3d");if(h)h.classList.add("go")}
 function setupSilk(){
-  if(heroSilk)heroSilk.destroy();if(archSilk)archSilk.destroy();heroSilk=archSilk=null;
+  if(heroSilk)heroSilk.destroy();if(archSilk)archSilk.destroy();if(s3dSilk)s3dSilk.destroy();heroSilk=archSilk=s3dSilk=null;
   var host=app.querySelector(".h3d");
   if(host){heroSilk=new Silk(host.querySelector("canvas"),function(now,t,asp){
       var mob=asp<0.9,rev=RM?1:(heroStart?Math.min(1,(now-heroStart)/2600):0);
-      return{ribbons:RIBBONS,fov:mob?.75:.62,cam:mob?10.5:7.6,rx:-.12-SM.my*.08+Math.min(1.5,(window.scrollY||0)/(window.innerHeight||800))*.25,ry:SM.mx*.16+(mob?.5:0),
+      return{ribbons:RIBBONS,fov:mob?.75:.62,cam:(mob?10.5:7.6)-Math.min(1.5,(window.scrollY||0)/(window.innerHeight||800))*2.6,rx:-.12-SM.my*.08+Math.min(1.5,(window.scrollY||0)/(window.innerHeight||800))*.25,ry:SM.mx*.16+(mob?.5:0),
         scroll:Math.min(1.5,(window.scrollY||0)/(window.innerHeight||800)),reveal:1-Math.pow(1-rev,3),mx:SM.mx,my:SM.my}});
     if(!heroSilk.ok)host.classList.add("nogl");else heroSilk.play()}
   var ac=app.querySelector(".archgl");
   if(ac){archSilk=new Silk(ac,function(now,t,asp){var mob=asp<0.9;
       return{ribbons:ARCH,fov:mob?.8:.62,cam:mob?9.5:7.8,rx:Math.sin(t*.2)*.04,ry:Math.sin(t*.15)*.08+SM.mx*.08,scroll:0,reveal:1,mx:0,my:0}});
     if(!archSilk.ok)ac.parentNode.classList.add("nogl");else archSilk.play()}
+  var c3=app.querySelector(".s3dgl");
+  if(c3){s3dSilk=new Silk(c3,s3dScene());if(!s3dSilk.ok)c3.closest(".s3d").classList.add("nogl");else s3dSilk.play()}
   if(!document.getElementById("intro"))heroGo();
 }
 /* ---------- shawl loading screen ---------- */
@@ -823,6 +895,148 @@ function shawlLoader(el){
   if(!sk.ok)return null;sk.play();
   return{open:function(){openAt=performance.now()},destroy:function(){sk.destroy()}};
 }
+/* ---------- v9: 3D story, boutique rail, shawl buddy, GitHub owner mode ---------- */
+function lerp(a,b,t){return a+(b-a)*t}
+function mixR(a,b,t){function m3(x,y){return[0,1,2].map(function(i){return lerp(x[i],y[i],t)})}
+  return{col:m3(a.col,b.col),col2:m3(a.col2,b.col2),w:lerp(a.w,b.w,t),seed:t<.5?a.seed:b.seed,off:m3(a.off,b.off),tw:lerp(a.tw,b.tw,t),spec:lerp(a.spec,b.spec,t),sp:lerp(a.sp,b.sp,t)}}
+function hexRGB(h){h=String(h||"").replace("#","");if(h.length===3)h=h.split("").map(function(c){return c+c}).join("");var n=parseInt(h,16);if(isNaN(n)||h.length!==6)return[.72,.55,.36];return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]}
+function isShiny(p){return /shimmer|organza|satin/i.test([p.category,p.collection,p.name].join(" "))}
+function chaptersOf(s){if(Array.isArray(s.chapters)&&s.chapters.length)return s.chapters;return[
+  {label:"Soft",word:"SOFT",title:"Made to be worn all day",text:"Every Zanaah hijab starts with how it feels. Each fabric is chosen by hand for softness against the skin, from the first prayer to the last."},
+  {label:"Breathable",word:"AIRY",title:"Light enough to forget",text:"Breathable weaves let the air move, so you stay cool through Indian summers and long, busy days."},
+  {label:"Detail",word:"SHINE",title:"The last quarter-inch",text:"Up close, every thread is checked: the crinkle of MOJA shimmer, the sheen of ZERA satin, the edges finished clean."},
+  {label:"Yours",word:"YOURS",title:"Every shade, every mood",text:"From everyday jersey to festive shimmer, find the colour that feels like you."}]}
+function stepsOf(s){if(Array.isArray(s.steps)&&s.steps.length)return s.steps;var wa=waNum();return[
+  {t:"Pick your pieces",d:"Add hijabs to your bag and choose a colour."},{t:"Share your details",d:"Name, phone and delivery address."},
+  {t:"Scan and pay",d:"Use the UPI QR at checkout with any UPI app."},{t:"Send us the order",d:"Send the order message and your payment screenshot on "+(wa?"WhatsApp":"Instagram")+"."}]}
+function story3dHtml(s){
+  var ch=chaptersOf(s),pr="";
+  for(var k=0;k<18;k++){var d=(.35+Math.random()*1.3),sz=Math.round(6+d*12);pr+='<i class="'+(d<.6?'far':'')+(k%3===0?' pin':'')+'" data-d="'+d.toFixed(2)+'" style="left:'+(Math.random()*96).toFixed(1)+'%;top:'+(8+Math.random()*150).toFixed(1)+'%;--s:'+sz+'px"></i>'}
+  return '<section class="s3d" id="anatomy" aria-label="The making of a Zanaah hijab"><div class="stick">'+
+    '<div class="s3d-word" aria-hidden="true">'+ch.map(function(c,i){return '<span data-i="'+i+'">'+esc(c.word)+'</span>'}).join("")+'</div>'+
+    '<canvas class="s3dgl" aria-hidden="true"></canvas><div class="pearls" aria-hidden="true">'+pr+'</div>'+
+    '<div class="s3d-copy">'+ch.map(function(c,i){return '<article data-i="'+i+'"><span class="lbl">'+String(i+1).padStart(2,"0")+' — '+esc(c.label)+'</span><h2>'+fmtHead(c.title)+'</h2><p>'+esc(c.text)+'</p>'+(i===ch.length-1?'<a class="hbtn solid" href="#shop"><span>Find your colour</span></a>':'')+'</article>'}).join("")+'</div>'+
+    '<div class="s3d-prog" aria-hidden="true">'+ch.map(function(c,i){return '<i data-i="'+i+'"></i>'}).join("")+'</div><div class="s3d-cap" aria-hidden="true">The anatomy of a Zanaah hijab · keep scrolling</div></div></section>';
+}
+var HANGER='<svg class="hook" viewBox="0 0 100 34" aria-hidden="true"><path d="M50 14V9a5 5 0 1 0-5-5" fill="none" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round"/><path d="M50 14L4 31h92z" fill="none" stroke="#8a5a2b" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+function railHtml(v){
+  var hung=v.products.filter(function(p){return imgsOf(p).length}).slice(0,12);if(hung.length<3)return "";
+  return '<section class="rot" id="line"><div class="stick"><div class="wrap"><div class="sh"><div><span class="lbl">The boutique rail</span><h2>Every shade, <em>every mood</em></h2></div><p>Scroll to turn the rail. Tap any hijab to see it up close.</p></div></div>'+
+    '<div class="rot-stage"><div class="rot-ring"><div class="rot-rail" aria-hidden="true"></div>'+hung.map(function(p,i){return '<button class="rcard" data-act="view" data-id="'+esc(p.id)+'" style="--i:'+i+'" aria-label="View '+esc(p.name)+'">'+HANGER+'<figure>'+img(imgsOf(p)[0],p.name)+'</figure><b>'+esc(p.name)+'</b><small>'+money(p.price)+(p.inStock?'':' · Sold out')+'</small></button>'}).join("")+'</div></div>'+
+    '<div class="rot-now" aria-live="polite"></div></div></section>';
+}
+var s3dSilk=null;
+function s3dScene(){
+  var prods=view().products.filter(function(p){return p.swatch}).slice(0,7);if(!prods.length)prods=[{swatch:"#c99a52",name:""}];
+  var K=prods.length,slots=prods.map(function(p,k){return{y:K>1?1.9-k*3.8/(K-1):0,col:hexRGB(p.swatch),sp:isShiny(p)?1.4:0}});
+  function lit(c){return c.map(function(v){return Math.min(1,v*1.08+.05)})}
+  function dk(c){return c.map(function(v){return v*.55})}
+  var M=[{col:[.62,.17,.24],col2:[.36,.07,.12],w:1.3,off:[0,-.1,0],tw:1.0,spec:1.0,sp:0,seed:.4},{col:[.96,.93,.87],col2:[.80,.75,.68],w:1.6,off:[0,.1,.2],tw:3.0,spec:.55,sp:0,seed:.4},{col:[.97,.85,.60],col2:[.80,.60,.32],w:1.5,off:[0,0,0],tw:1.6,spec:1.3,sp:2.6,seed:.4}];
+  var states=[0,1,2,3].map(function(si){return slots.map(function(sl,k){
+    var fan={col:lit(sl.col),col2:dk(sl.col),w:K>1?.42:1.1,seed:k===0?.4:k*1.37,off:[k?(k%2?.35:-.35):0,sl.y,-.3*(k%3)],tw:3,spec:1,sp:sl.sp};
+    if(si<3){if(k===0)return M[si];var hid=JSON.parse(JSON.stringify(fan));hid.w=0;return hid}return fan})});
+  var CAM=[{cam:8.6,ry:-.28,fov:.62},{cam:7.2,ry:.22,fov:.62},{cam:3.1,ry:.04,fov:.5},{cam:9.6,ry:0,fov:.62}];
+  return function(now,t,asp){var mob=asp<0.9,el=fx.s3d||app.querySelector(".s3d"),p=0,rev=1,vh=window.innerHeight||800;
+    if(el){var r=el.getBoundingClientRect();p=clamp(-r.top/Math.max(1,r.height-vh),0,1);rev=RM?1:clamp(1.15-r.top/vh,0,1)}
+    var n=4,c=Math.min(n-1,Math.floor(p*n)),q=p*n-c,b=c<n-1?clamp((q-.6)/.4,0,1):0;b=b*b*(3-2*b);
+    var A=states[c],B=states[Math.min(n-1,c+1)],ca=CAM[c],cb=CAM[Math.min(n-1,c+1)];
+    var sx=mob?0:1.25*(c<1?1:c===1?1-b:0),sy=mob?.75*(c<1?1:c===1?1-b:0):0;
+    var rb=A.map(function(a,k){var m=mixR(a,B[k],b);m.off[0]+=sx;m.off[1]+=sy;return m});
+    return{ribbons:rb,fov:lerp(ca.fov,cb.fov,b)+(mob?.15:0),cam:lerp(ca.cam,cb.cam,b)+(mob?2.4:0),
+      rx:-.08+SM.my*.04,ry:lerp(ca.ry,cb.ry,b)+(mob?.4:0)+SM.mx*.06+Math.sin(t*.2)*.04,scroll:p*1.2,reveal:1-Math.pow(1-rev,3),mx:SM.moved?SM.mx:9,my:SM.moved?SM.my:9}};
+}
+/* scroll effects for the new sections */
+var wave={v:0,on:false};
+function fxQuery(){
+  fx.s3d=app.querySelector(".s3d");fx.s3dN=fx.s3d?fx.s3d.querySelectorAll(".s3d-copy article").length:0;fx.s3dAct=-1;fx.pearls=fx.s3d?[].slice.call(fx.s3d.querySelectorAll(".pearls i")):[];
+  fx.rot=app.querySelector(".rot");fx.ring=fx.rot&&fx.rot.querySelector(".rot-ring");fx.rcards=fx.rot?[].slice.call(fx.rot.querySelectorAll(".rcard")):[];fx.rotNow=fx.rot&&fx.rot.querySelector(".rot-now");fx.rang=fx.rang||0;fx.rotFront=-1;
+  if(fx.ring&&fx.rcards.length){var cw=fx.rcards[0].offsetWidth||200,N=fx.rcards.length,R=Math.max(cw*1.25,cw/(2*Math.tan(Math.PI/N))*1.14);
+    fx.ring.style.setProperty("--R",R.toFixed(0)+"px");fx.ring.style.setProperty("--step",(360/N).toFixed(3)+"deg")}
+}
+function fxTick2(y,vh,vw,dv){
+  var now=performance.now();
+  // 3D story
+  if(fx.s3d&&fx.s3dN){var r4=fx.s3d.getBoundingClientRect(),p4=RM?0:clamp(-r4.top/Math.max(1,r4.height-vh),0,1),n4=fx.s3dN,c4=Math.min(n4-1,Math.floor(p4*n4)),q4=p4*n4-c4,b4=c4<n4-1?clamp((q4-.6)/.4,0,1):0,act=b4>.5?c4+1:c4;
+    if(r4.top>vh*.5)act=-1;if(r4.top<=vh*.5&&act<0)act=0;
+    if(act!==fx.s3dAct){fx.s3dAct=act;fx.s3d.querySelectorAll("[data-i]").forEach(function(e){e.classList.toggle("on",+e.getAttribute("data-i")===act)})}
+    if(r4.bottom>0&&r4.top<vh)fx.pearls.forEach(function(pe){var d=+pe.getAttribute("data-d");pe.style.transform="translate3d(0,"+(-p4*vh*1.6*d).toFixed(1)+"px,0) rotate("+(p4*240*d).toFixed(1)+"deg)"})}
+  // boutique rail
+  fx.rotActive=false;
+  if(fx.rot&&fx.ring&&fx.rcards.length){var r3=fx.rot.getBoundingClientRect();
+    if(r3.bottom>0&&r3.top<vh){var q3=RM?0:clamp(-r3.top/Math.max(1,r3.height-vh),0,1),N=fx.rcards.length,step=360/N,ang=-q3*step*(N-1),front=0,best=999;
+      fx.ring.style.setProperty("--ang",ang.toFixed(2)+"deg");
+      fx.rcards.forEach(function(c,i){var a=((i*step+ang)%360+540)%360-180,f=Math.cos(a*Math.PI/180);c.style.opacity=(.15+.85*Math.max(0,f)).toFixed(3);if(Math.abs(a)<best){best=Math.abs(a);front=i}});
+      if(front!==fx.rotFront){fx.rotFront=front;fx.rcards.forEach(function(c,i){c.classList.toggle("front",i===front)});var fp=findP(fx.rcards[front].getAttribute("data-id"));if(fx.rotNow&&fp)fx.rotNow.textContent=(front+1)+" / "+N+" · "+fp.name}
+      fx.rotActive=r3.top<vh*.35&&r3.bottom>vh*.65;if(fx.rotActive)buddyTarget(fx.rcards[front].getAttribute("data-id"));
+      var tg=clamp(-fx.vel*.3,-12,12);fx.rang+=(tg-fx.rang)*.18;fx.ring.style.setProperty("--sw",fx.rang.toFixed(2)+"deg");if(Math.abs(fx.rang)>.05)kick()}}
+  // shawl buddy
+  if(buddy.el){var on=false,sh=document.getElementById("shop");
+    if(sh){var rs=sh.getBoundingClientRect();if(rs.top<vh*.55&&rs.bottom>vh*.45)on=true}
+    if(fx.rotActive)on=true;if(document.body.style.overflow==="hidden")on=false;
+    buddyShow(on);buddy.phase+=dv*.0012;
+    if(on&&!fx.rotActive&&now-buddy.lastScan>160){buddy.lastScan=now;var bestC=null,bd=1e9;
+      app.querySelectorAll("#grid .card").forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var d=Math.abs(r.top+r.height/2-vh*.5)+Math.abs(r.left+r.width/2-vw*.5)*.3;if(d<bd){bd=d;bestC=c}});
+      if(bestC&&!buddy.hovering){var hb=bestC.querySelector("[data-id]");if(hb)buddyTarget(hb.getAttribute("data-id"))}}}
+  // silk-wave headings while scrolling
+  var tv=RM?0:Math.min(20,Math.abs(fx.vel)*1.1);wave.v+=(tv-wave.v)*.2;var dm=document.getElementById("silkdisp");
+  if(dm){if(wave.v>.5){if(!wave.on){wave.on=true;document.body.classList.add("waving")}dm.setAttribute("scale",wave.v.toFixed(1));kick()}else if(wave.on){wave.on=false;document.body.classList.remove("waving");dm.setAttribute("scale","0")}}
+}
+/* ---------- the 3D shawl buddy ---------- */
+var buddy={el:null,sk:null,target:null,col:[.8,.62,.4],tcol:[.8,.62,.4],sp:0,tsp:0,phase:0,show:false,lastScan:0,hovering:false};
+function setupBuddy(){
+  if(buddy.el)return;
+  var el=document.createElement("div");el.className="buddy";
+  el.innerHTML='<div class="buddy-tip" role="status"><span class="buddy-hi">Your stylist</span><b></b><small></small></div><button class="buddy-orb" type="button" data-act="view" aria-label="See this hijab"><canvas aria-hidden="true"></canvas><span class="buddy-glint"></span></button>';
+  document.body.appendChild(el);buddy.el=el;
+  buddy.sk=new Silk(el.querySelector("canvas"),function(now,t,asp){
+    for(var k=0;k<3;k++)buddy.col[k]+=(buddy.tcol[k]-buddy.col[k])*.06;buddy.sp+=(buddy.tsp-buddy.sp)*.06;
+    var c=buddy.col.map(function(v){return Math.min(1,v*1.08+.05)}),c2=buddy.col.map(function(v){return v*.55});
+    return{ribbons:[{col:c,col2:c2,w:1.1,seed:.8,off:[0,0,0],tw:1.3,spec:1.1,sp:buddy.sp,vert:1}],fov:.62,cam:7.4,rx:0,ry:Math.sin(t*.4)*.14,scroll:buddy.phase,reveal:1,mx:0,my:0}});
+  if(buddy.sk.ok){if(buddy.sk.io)buddy.sk.io.disconnect();buddy.sk.vis=false}else el.classList.add("nogl");
+  document.addEventListener("mouseover",function(e){var c=e.target.closest&&e.target.closest(".card,.rcard");buddy.hovering=!!c;if(!c)return;var id=c.getAttribute("data-id");if(!id){var b=c.querySelector("[data-id]");id=b&&b.getAttribute("data-id")}if(id)buddyTarget(id)},{passive:true});
+}
+function buddyTarget(id){if(!buddy.el||!id||id===buddy.target)return;var p=findP(id);if(!p)return;buddy.target=id;buddy.tcol=hexRGB(p.swatch);buddy.tsp=isShiny(p)?1.4:0;
+  var tip=buddy.el.querySelector(".buddy-tip");tip.querySelector("b").textContent=p.name;tip.querySelector("small").textContent=[String(p.colors||"").split(",")[0].trim()||p.category||"",money(p.price)].filter(Boolean).join(" · ");
+  var orb=buddy.el.querySelector(".buddy-orb");orb.setAttribute("data-id",id);orb.setAttribute("aria-label","See "+p.name);
+  buddy.el.classList.remove("say");void buddy.el.offsetWidth;buddy.el.classList.add("say");clearTimeout(buddy.tt);buddy.tt=setTimeout(function(){buddy.el.classList.remove("say")},2600)}
+function buddyShow(on){if(!buddy.el||on===buddy.show)return;buddy.show=on;buddy.el.classList.toggle("on",on);if(buddy.sk&&buddy.sk.ok){buddy.sk.vis=on;if(on)buddy.sk.play()}}
+/* ---------- owner editing on GitHub Pages ---------- */
+var GH=null;
+function gh(method,path,body){return fetch("https://api.github.com/repos/"+GH.repo+path,{method:method,headers:{"Authorization":"Bearer "+GH.token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},body:body?JSON.stringify(body):undefined})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j&&j.message||("HTTP "+r.status));e.status=r.status;throw e}return j})})}
+function b64utf8(str){var bytes=new TextEncoder().encode(str),bin="",CH=0x8000;for(var i=0;i<bytes.length;i+=CH)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));return btoa(bin)}
+function ghFile(repo){var name=repo.split("/")[1],p=location.pathname;if(p.indexOf("/"+name+"/")===0)p=p.slice(name.length+1);else if(p==="/"+name)p="/";p=p.replace(/^\/+/,"");if(!p||/\/$/.test(p))p+="index.html";return p}
+function ghGuess(){var h=location.hostname;if(/\.github\.io$/i.test(h)){var u=h.split(".")[0],seg=location.pathname.split("/").filter(Boolean)[0];return u+"/"+(seg&&!/\.html?$/i.test(seg)?seg:h)}return ""}
+function ghPublish(html){var br=GH.branch||"main",file=ghFile(GH.repo),base;
+  return gh("GET","/git/ref/heads/"+br).then(function(ref){base=ref.object.sha;return gh("GET","/git/commits/"+base)})
+   .then(function(c){return gh("POST","/git/blobs",{content:b64utf8(html),encoding:"base64"}).then(function(b){return gh("POST","/git/trees",{base_tree:c.tree.sha,tree:[{path:file,mode:"100644",type:"blob",sha:b.sha}]})})})
+   .then(function(t){return gh("POST","/git/commits",{message:"Update store from Manage store",tree:t.sha,parents:[base]})})
+   .then(function(cm){return gh("PATCH","/git/refs/heads/"+br,{sha:cm.sha})})}
+function enableOwner(){canEdit=true;var tools=app.querySelector(".tools");if(tools&&!tools.querySelector(".ownerbtn")){var b=document.createElement("button");b.className="ownerbtn";b.setAttribute("data-act","studio");b.textContent="Manage store";tools.insertBefore(b,tools.firstChild)}var ol=app.querySelector(".ownerlink-wrap");if(ol)ol.remove()}
+function ghInit(){try{var g=JSON.parse(localStorage.getItem("zanaah-gh")||"null");if(g&&g.repo&&g.token){GH=g;enableOwner()}}catch(e){}}
+function ghSave(){var re=document.getElementById("gh-repo"),te=document.getElementById("gh-token");var repo=(re?re.value:"").trim().replace(/^https?:\/\/github\.com\//i,"").replace(/\.git$/,"").replace(/\/+$/,""),tok=(te?te.value:"").trim();
+  ui.ghRepo=repo;ui.ghTok=tok;
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){ui.errors="Enter the repository as owner/name, for example Shanas7/zanaah-store.";renderLayer();return}
+  if(!tok){ui.errors="Paste your GitHub token.";renderLayer();return}
+  ui.ghBusy=true;ui.errors="";renderLayer();GH={repo:repo,token:tok};
+  gh("GET","").then(function(j){if(j.permissions&&j.permissions.push===false){var e=new Error("no push");e.status=403;throw e}GH.branch=j.default_branch||"main";
+    try{localStorage.setItem("zanaah-gh",JSON.stringify(GH))}catch(e2){}ui.ghBusy=false;ui.ghLogin=false;ui.ghTok="";enableOwner();
+    draft=JSON.parse(JSON.stringify(state));ui.dirty=false;ui.studio=true;ui.tab="products";renderPage();renderLayer();toast("Logged in. You can edit and publish now.")})
+  .catch(function(e){GH=null;ui.ghBusy=false;ui.errors=e.status===401?"GitHub didn't accept that token. Check it was copied fully.":(e.status===403||e.status===404)?"That token can't open or write to "+repo+". Give it access to this repository with Contents: Read and write.":"Couldn't reach GitHub. Check your connection and try again.";renderLayer()})}
+function ghLogout(){try{localStorage.removeItem("zanaah-gh")}catch(e){}GH=null;if(!artifactApi)canEdit=false;draft=null;ui.studio=false;ui.dirty=false;ui.errors="";renderPage();renderLayer();toast("Logged out on this device.")}
+function ghLoginHtml(){var guess=ui.ghRepo||ghGuess();
+  return '<div class="shade" data-act="closeGh"></div><aside class="drawer" role="dialog" aria-label="Owner login"><div class="dhead"><h2>Owner login</h2><button class="x" data-act="closeGh" aria-label="Close">×</button></div><div class="dbody">'+
+  '<p class="note" style="margin:0">Edit and publish this website from here. Changes are saved to your GitHub repository, and the live site updates about a minute later.</p>'+
+  '<div class="banner" style="display:block"><b>One-time setup: make a GitHub token</b><ol style="margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.6"><li>On github.com open <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>, then <b>Generate new token</b>.</li><li>Repository access: <b>Only select repositories</b>, and pick this website\'s repository.</li><li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li><li>Generate it, copy the token and paste it below.</li></ol></div>'+
+  '<div class="field"><label for="gh-repo">Repository</label><input type="text" id="gh-repo" value="'+esc(guess)+'" placeholder="owner/repository" autocomplete="off" spellcheck="false"></div>'+
+  '<div class="field"><label for="gh-token">GitHub token</label><input type="password" id="gh-token" value="'+esc(ui.ghTok||"")+'" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></div>'+
+  '<p class="note" style="margin:0">The token stays in this browser on this device and is sent only to GitHub. Use Log out in Manage store to remove it.</p>'+(ui.errors?'<div class="err" role="alert">'+esc(ui.errors)+'</div>':'')+
+  '</div><div class="dfoot"><button class="btn gold" data-act="ghSave"'+(ui.ghBusy?' disabled':'')+'>'+(ui.ghBusy?'Checking…':'Log in')+'</button></div></aside>'}
+function pageTextHtml(s){var chs=chaptersOf(s),sts=stepsOf(s);
+  function inp(arr,i,k,lab,val,area){var id="pt-"+arr+"-"+i+"-"+k;return '<div class="field"><label for="'+id+'">'+lab+'</label>'+(area?'<textarea id="'+id+'" data-arr="'+arr+'" data-i="'+i+'" data-k="'+k+'">'+esc(val)+'</textarea>':'<input type="text" id="'+id+'" data-arr="'+arr+'" data-i="'+i+'" data-k="'+k+'" value="'+esc(val)+'">')+'</div>'}
+  return '<p class="note" style="margin:0">Change the words in the 3D story section and the “How to order” steps.</p><h3 class="pth">3D story chapters</h3>'+
+    chs.map(function(c,i){return '<div class="tcard"><b>Chapter '+(i+1)+'</b><div class="two">'+inp("chapters",i,"label","Small label",c.label)+inp("chapters",i,"word","Big background word",c.word)+'</div>'+inp("chapters",i,"title","Heading",c.title)+inp("chapters",i,"text","Text",c.text,1)+'</div>'}).join("")+
+    '<h3 class="pth">How to order</h3>'+sts.map(function(x,i){return '<div class="tcard"><b>Step '+(i+1)+'</b>'+inp("steps",i,"t","Title",x.t)+inp("steps",i,"d","Text",x.d,1)+'</div>'}).join("")}
 /* ---------- hero slider ---------- */
 var hero={k:0,timer:0,dur:6000};
 function setupHero(){var sl=app.querySelectorAll(".slide");hero.k=0;clearInterval(hero.timer);if(sl.length<2)return;
@@ -899,6 +1113,7 @@ function setupFx(){
 }
 function layoutFx(){
   if(!fx.main||!fx.main.isConnected)return;
+  fxQuery();
   var vw=window.innerWidth||1000,vh=window.innerHeight||800;
   if(fx.hl){var tr=fx.hl.querySelector(".track");
     fx.track=tr;fx.trackW=tr.scrollWidth;fx.hlExtra=Math.max(0,fx.trackW-vw);
@@ -952,6 +1167,7 @@ function tick(){
     var target=active?clamp(-fx.vel*.35,-14,14):0;fx.ang+=(target-fx.ang)*.18;
     fx.cards.forEach(function(c,i){c.style.setProperty("--a",(fx.ang*(1+.25*Math.sin(i*1.7))).toFixed(2)+"deg")});
     if(Math.abs(fx.ang)>.05||Math.abs(fx.vel)>.3)kick()}
+  fxTick2(y,vh,vw,dv);
   // story word fill
   if(fx.fill.length){var fp=fx.fill[0].parentNode.getBoundingClientRect(),fr=RM?1:clamp((vh*.85-fp.top)/(fp.height+vh*.35),0,1),n=Math.round(fr*fx.fill.length);
     fx.fill.forEach(function(w,i){if((i<n)!==w.classList.contains("on"))w.classList.toggle("on",i<n)})}
@@ -964,6 +1180,7 @@ function renderLayer(){
   var h="";
   if(ui.view&&findP(ui.view))h+=viewHtml();
   if(ui.wish)h+=wishHtml();
+  if(ui.ghLogin)h+=ghLoginHtml();
   if(ui.bag)h+=bagHtml();
   if(ui.checkout)h+=checkoutHtml();
   if(ui.studio)h+=studioHtml();
@@ -1038,7 +1255,7 @@ function orderMsg(){
 function studioHtml(){
   var d=draft,s=d.settings;
   var h='<div class="shade"></div><aside class="drawer wide" data-keep="1" role="dialog" aria-label="Manage store"><div class="dhead"><h2>Manage store</h2><button class="x" data-act="closeStudio" aria-label="Close">×</button></div>'+
-    '<div class="ctas" style="padding-top:14px;justify-content:space-between"><div class="tabs">'+[["products","Items & prices"],["pay","Payment QR"],["photos","Photos"],["shop","Shop details"]].map(function(x){return '<button class="chip" data-act="tab" data-v="'+x[0]+'" aria-pressed="'+(ui.tab===x[0])+'">'+esc(x[1])+'</button>'}).join("")+'</div>'+
+    '<div class="ctas" style="padding-top:14px;justify-content:space-between"><div class="tabs">'+[["products","Items & prices"],["pay","Payment QR"],["photos","Photos"],["text","Page text"],["shop","Shop details"]].map(function(x){return '<button class="chip" data-act="tab" data-v="'+x[0]+'" aria-pressed="'+(ui.tab===x[0])+'">'+esc(x[1])+'</button>'}).join("")+'</div>'+
     (ui.tab==="products"?'<button class="btn small gold" data-act="newItem">+ Add item</button>':'')+'</div><div class="dbody">';
   if(ui.tab==="products"){
     var unset=d.products.filter(function(p){return p.checkPrice}).length;
@@ -1047,7 +1264,7 @@ function studioHtml(){
     d.products.forEach(function(p,i){
       h+='<div class="srow"><div class="thumb">'+pic(p)+'</div><div style="min-width:0"><b>'+esc(p.name)+'</b>'+(p.checkPrice?'<span class="flag">Set price</span>':'')+'<br><small class="note">'+esc([p.collection,p.category].filter(Boolean).join(" · ")||"No category")+' · '+(p.inStock?'In stock':'Sold out')+'</small></div>'+
         '<div class="pr"><span>'+esc(s.currency||"₹")+'</span><input type="number" min="0" step="1" id="pp-'+esc(p.id)+'" data-price="'+esc(p.id)+'" value="'+esc(p.price)+'" aria-label="Price for '+esc(p.name)+'"></div>'+
-        '<div class="acts"><button class="btn small line" data-act="stock" data-id="'+esc(p.id)+'">'+(p.inStock?'Mark sold out':'Back in stock')+'</button><button class="btn small line" data-act="editItem" data-id="'+esc(p.id)+'">Edit &amp; photos ('+imgsOf(p).length+')</button>'+(i>0?'<button class="btn small line" data-act="up" data-id="'+esc(p.id)+'" aria-label="Move up">↑</button>':'')+
+        '<div class="acts"><button class="btn small line" data-act="stock" data-id="'+esc(p.id)+'">'+(p.inStock?'Mark sold out':'Back in stock')+'</button><button class="btn small line" data-act="editItem" data-id="'+esc(p.id)+'">Edit &amp; photos ('+imgsOf(p).length+')</button>'+(i>0?'<button class="btn small line" data-act="up" data-id="'+esc(p.id)+'" aria-label="Move up">↑</button>':'')+(i<d.products.length-1?'<button class="btn small line" data-act="down" data-id="'+esc(p.id)+'" aria-label="Move down">↓</button>':'')+'<button class="btn small line" data-act="dup" data-id="'+esc(p.id)+'">Duplicate</button>'+
         '<button class="btn small danger" data-act="del" data-id="'+esc(p.id)+'">'+(ui.confirmDel===p.id?'Tap again to remove':'Remove')+'</button></div></div>';
     });
   }else if(ui.tab==="pay"){
@@ -1055,6 +1272,8 @@ function studioHtml(){
     h+='<p class="note" style="margin:0">Customers see this QR with their total at checkout. Replace it any time, for example when you change UPI accounts.</p><div class="qrbox">'+(qr?'<img src="'+esc(qr)+'" alt="Current payment QR">':'<p class="note">No QR uploaded yet.</p>')+
       '<div class="ctas"><label class="btn small gold" for="qr-file" style="cursor:pointer">'+(qr?'Replace QR image':'Upload QR image')+'</label><input id="qr-file" type="file" accept="image/*" hidden>'+(qr?'<button class="btn small line" data-act="clearQr">Remove QR</button>':'')+'</div></div>'+
       '<div class="two"><div class="field"><label for="s-upi">UPI ID</label><input type="text" id="s-upi" data-s="upiId" value="'+esc(s.upiId)+'" placeholder="yourname@okaxis"></div><div class="field"><label for="s-payee">Name shown to customers</label><input type="text" id="s-payee" data-s="payee" value="'+esc(s.payee)+'"></div></div>';
+  }else if(ui.tab==="text"){
+    h+=pageTextHtml(s);
   }else if(ui.tab==="photos"){
     h+='<p class="note" style="margin:0">These images appear in the scroll unveil, the MOJA and ZERA banners and the story section. The 3D silk at the top is animated, so it needs no photo.</p><div class="slots">'+
       [["sceneImg","Scroll unveil (leave empty for 3D silk)"],["storyImg","Our story"],["mojaImg","MOJA banner"],["zeraImg","ZERA banner"]].map(function(x){return '<div class="slot"><div class="thumb">'+img(s[x[0]],x[1])+'</div><span class="note">'+x[1]+'</span><label class="btn small line" for="ph-'+x[0]+'" style="cursor:pointer">Replace</label><input id="ph-'+x[0]+'" data-photo="'+x[0]+'" type="file" accept="image/*" hidden></div>'}).join("")+'</div>';
@@ -1071,7 +1290,7 @@ function studioHtml(){
       '<div class="field"><label for="s-ig">Instagram username</label><input type="text" id="s-ig" data-s="instagram" value="'+esc(s.instagram)+'"></div>';
   }
   var used=0;try{used=buildDoc(d).length}catch(e){}var pct=Math.min(100,Math.round(used/(15.5*1048576)*100));
-  h+='</div><div class="dfoot"><div style="display:grid;gap:6px"><div class="meter"><i style="width:'+pct+'%;'+(pct>85?'background:var(--bad)':'')+'"></i></div><span class="note">Photo storage '+pct+'% used'+(pct>85?'. Remove a few photos before adding more.':'')+'</span></div><div class="ctas" style="justify-content:space-between;align-items:center"><span class="note">'+(ui.dirty?'Unpublished changes. Customers see them after you publish.':'Everything is published.')+'</span><span class="ctas">'+
+  h+='</div><div class="dfoot">'+(GH&&!artifactApi?'<div class="note">Publishing to GitHub: <b>'+esc(GH.repo)+'</b> · <button class="ownerlink" data-act="ghLogout">Log out</button></div>':'')+'<div style="display:grid;gap:6px"><div class="meter"><i style="width:'+pct+'%;'+(pct>85?'background:var(--bad)':'')+'"></i></div><span class="note">Photo storage '+pct+'% used'+(pct>85?'. Remove a few photos before adding more.':'')+'</span></div><div class="ctas" style="justify-content:space-between;align-items:center"><span class="note">'+(ui.dirty?'Unpublished changes. Customers see them after you publish.':'Everything is published.')+'</span><span class="ctas">'+
     (ui.dirty?'<button class="btn small line" data-act="discard">Discard</button><button class="btn small line" data-act="preview">Preview shop</button>':'')+
     '<button class="btn small gold" data-act="publish" '+(ui.dirty&&!ui.saving?'':'disabled')+'>'+(ui.saving?'Publishing…':'Publish changes')+'</button></span></div>'+(ui.errors?'<div class="err" role="alert">'+esc(ui.errors)+'</div>':'')+'</div></aside>';
   return h;
@@ -1090,6 +1309,7 @@ function editHtml(){
     '<div class="two"><div class="field"><label for="e-price">Price ('+esc(draft.settings.currency||"₹")+')</label><input type="number" min="0" id="e-price" data-e="price" value="'+esc(p.price)+'"></div><div class="field"><label for="e-mrp">Original price, struck out (optional)</label><input type="number" min="0" id="e-mrp" data-e="mrp" value="'+esc(p.mrp||"")+'"></div></div>'+
     '<div class="two"><div class="field"><label for="e-colx">Collection</label><input type="text" id="e-colx" data-e="collection" value="'+esc(p.collection)+'" placeholder="MOJA or ZERA"></div><div class="field"><label for="e-cat">Category</label><input type="text" id="e-cat" data-e="category" value="'+esc(p.category)+'" placeholder="Jersey"></div></div>'+
     '<div class="field"><label for="e-badge">Badge on the photo (optional)</label><select id="e-badge" data-e="badge">'+["","New","Bestseller","Limited","Back in stock","Sale"].map(function(o){return '<option value="'+o+'"'+((p.badge||"")===o?' selected':'')+'>'+(o||"No badge")+'</option>'}).join("")+'</select></div>'+
+    '<div class="field"><label for="e-sw">Colour of the 3D shawl for this item</label><input type="color" id="e-sw" data-e="swatch" value="'+esc(/^#[0-9a-f]{6}$/i.test(p.swatch||"")?p.swatch:"#b08a5a")+'" style="height:46px;padding:4px;cursor:pointer"></div>'+
     '<div class="field"><label for="e-col">Colours, separated by commas (optional)</label><input type="text" id="e-col" data-e="colors" value="'+esc(p.colors)+'" placeholder="Black, Navy, Rose"></div>'+
     '<div class="field"><label for="e-desc">Short description</label><textarea id="e-desc" data-e="desc">'+esc(p.desc)+'</textarea></div>'+
     '<label class="toggle"><input type="checkbox" id="e-stock" data-e="inStock" '+(p.inStock?'checked':'')+'> In stock</label>'+(ui.errors?'<div class="err" role="alert">'+esc(ui.errors)+'</div>':'')+
@@ -1103,7 +1323,7 @@ function shrink(file,max,type,q){return new Promise(function(res,rej){var r=new 
 
 /* ---------- publish ---------- */
 function buildDoc(st){
-  var resetEl=document.head&&document.head.querySelector("style");
+  var resetEl=document.head&&document.head.querySelector("style:not(#zstyle)");
   var reset=resetEl?resetEl.textContent:":root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}";
   var json=JSON.stringify(st).replace(/</g,"\\u003c");
   return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+reset+'</style></head><body>'+
@@ -1112,7 +1332,11 @@ function buildDoc(st){
     '<script type="application/json" id="zdata">'+json+'<\/script>\n<script id="zmain">'+document.getElementById("zmain").textContent+'<\/script></body></html>';
 }
 function publish(){
-  if(!artifactApi||!draft||ui.saving)return;
+  if(!draft||ui.saving)return;
+  if(!artifactApi&&GH){ui.saving=true;ui.errors="";renderLayer();
+    ghPublish(buildDoc(draft)).then(function(){ui.saving=false;state=JSON.parse(JSON.stringify(draft));draft=null;ui.dirty=false;ui.studio=false;renderPage();renderLayer();toast("Published to GitHub. The live site updates in about a minute.")})
+    .catch(function(e){ui.saving=false;ui.errors=e.status===401?"GitHub didn't accept the token any more. Log out, then log in again with a new token.":(e.status===403||e.status===404)?"This token can't write to "+GH.repo+". Check it has Contents: Read and write.":(e.status===409||e.status===422)?"GitHub had a newer change. Publish again.":"Couldn't publish to GitHub: "+(e.message||"network error");renderLayer()});return}
+  if(!artifactApi)return;
   ui.saving=true;ui.errors="";renderLayer();
   try{sessionStorage.setItem("zanaah-studio","1");sessionStorage.setItem("zanaah-intro","1")}catch(e){}
   artifactApi.publish(buildDoc(draft)).then(function(){toast("Published. Your shop is updated.")}).catch(function(e){
@@ -1174,6 +1398,12 @@ document.addEventListener("click",function(ev){
     case "up":{var ps=draft.products,i=ps.indexOf(findP(id));if(i>0){var tmp=ps[i-1];ps[i-1]=ps[i];ps[i]=tmp;ui.dirty=true}break}
     case "del":if(ui.confirmDel===id){draft.products=draft.products.filter(function(q){return q.id!==id});ui.confirmDel=null;ui.dirty=true}else ui.confirmDel=id;break;
     case "clearQr":draft.settings.qr="";ui.dirty=true;break;
+    case "down":{var ps2=draft.products,i2=ps2.indexOf(findP(id));if(i2>=0&&i2<ps2.length-1){var t2=ps2[i2+1];ps2[i2+1]=ps2[i2];ps2[i2]=t2;ui.dirty=true}break}
+    case "dup":{var src2=findP(id);if(src2){var cp=JSON.parse(JSON.stringify(src2));cp.id=uid();cp.name=src2.name+" (copy)";draft.products.splice(draft.products.indexOf(src2)+1,0,cp);ui.dirty=true;toast("Copied. Edit the copy, then publish.")}break}
+    case "ownerLogin":ui.ghLogin=true;ui.errors="";break;
+    case "closeGh":ui.ghLogin=false;ui.errors="";break;
+    case "ghSave":ghSave();return;
+    case "ghLogout":ghLogout();return;
     default:return;
   }
   if(page)renderPage();
@@ -1183,6 +1413,7 @@ function selectFallback(){var el=document.getElementById("omsg")||document.getEl
 document.addEventListener("input",function(ev){
   var t=ev.target,k;
   if(t.id==="q"){ui.q=t.value;renderGrid();return}
+  if((k=t.getAttribute("data-arr"))&&draft){var arr=draft.settings[k];if(!Array.isArray(arr)||!arr.length){arr=(k==="chapters"?chaptersOf(draft.settings):stepsOf(draft.settings)).map(function(o){return JSON.parse(JSON.stringify(o))});draft.settings[k]=arr}arr[+t.getAttribute("data-i")][t.getAttribute("data-k")]=t.value;markDirty();return}
   if((k=t.getAttribute("data-f"))){ui.form[k]=t.value;try{sessionStorage.setItem("zanaah-form",JSON.stringify(ui.form))}catch(e){}return}
   if((k=t.getAttribute("data-e"))){ui.edit[k]=t.type==="checkbox"?t.checked:t.value;return}
   if((k=t.getAttribute("data-s"))&&draft){draft.settings[k]=t.getAttribute("data-num")?(Number(t.value)||0):t.value;markDirty();return}
@@ -1211,5 +1442,6 @@ if(window.claude&&window.claude.use){
       if(reopen&&a){draft=JSON.parse(JSON.stringify(state));ui.dirty=false;ui.studio=true;renderLayer()}});
   }).catch(function(){});
 }
+ghInit();setupBuddy();if(location.hash==="#owner"&&!canEdit){ui.ghLogin=true;renderLayer()}
 })();
 </script>

@@ -4,7 +4,7 @@ The website for ZANAAH Clothing (Instagram [@zanaah.clothing](https://www.instag
 
 | Folder | What it is |
 | --- | --- |
-| `index.html` | **v2**: 3D shawl loading screen, real-time 3D silk hero (WebGL), 3D shawls in the arch section, photo-style fabric images, Sana's story photo |
+| `index.html` | **v2**: 3D shawl loading screen, real-time 3D silk hero, a scroll-driven 3D story ("the anatomy of a Zanaah hijab"), a rotating 3D boutique rail, a 3D shawl stylist beside the products, photo-style fabric images, Sana's story photo |
 | `v1/index.html` | **v1**: the earlier version, with a silk-layer intro and generated fabric images |
 | `source/v2/` | `template.html` (page, styles and scripts), `build.py` (adds products and settings), `render.py` / `render2.py` (fabric image generators) |
 | `source/v1/` | The same source files for v1 |
@@ -19,7 +19,10 @@ The website for ZANAAH Clothing (Instagram [@zanaah.clothing](https://www.instag
 
 ## Owner tools
 
-**Manage store** lets you add and edit items, prices and photos, upload the UPI QR code and change the shop text. It only works when the page is opened as a Claude artifact, because it saves by republishing the page there. As a plain website (for example on GitHub Pages), the shop, bag and checkout all work, but Manage store is hidden.
+**Manage store** lets you add, edit, duplicate, reorder and remove items, change prices and photos, set each item's 3D shawl colour, upload the UPI QR code, and edit the shop text, the 3D story chapters and the ordering steps.
+
+- **On GitHub Pages:** click **Owner login** in the footer (or open the site with `#owner` at the end of the address) and paste a fine-grained GitHub token that has **Contents: Read and write** on this repository. **Publish changes** then commits the updated page to this repository, and GitHub Pages updates the live site about a minute later. The token is kept only in that browser.
+- **As a Claude artifact:** Manage store appears for the owner and publishes a new version of the artifact.
 
 ## Rebuilding
 

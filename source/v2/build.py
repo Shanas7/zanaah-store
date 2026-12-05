@@ -16,6 +16,8 @@ products=[
  P("pearl-chiffon","Pearl Chiffon Hijab","","Chiffon",349,"Ivory","Light, sheer chiffon. Gift-ready in its own pouch.","chiffon"),
  P("zera-gift","Organza Shimmer Gift Pack","ZERA","Shimmer",599,"Powder Blue, Blush","Our ZERA shimmer in a signature pouch, ready to gift.","zera-pack"),
 ]
+SW={"tie-cap":"#3a3838","hijab-cap":"#343232","moja-shimmer":"#c99a52","zera-sky":"#a9c4dc","moja-rose":"#c98d93","zera-satin":"#5f7a96","moja-lilac":"#b7a3c9","moja-wine":"#6a1f30","moja-duo":"#2c3a5c","pearl-chiffon":"#efe6d4","zera-gift":"#b9cfe3"}
+for p in products: p["swatch"]=SW.get(p["id"],p["swatch"])
 settings={"storeName":"ZANAAH","byline":"by Sana","tagline":"Premium everyday hijabs",
  "intro":"Soft, comfortable and easy to style. MOJA jersey and ZERA shimmer, chosen by Sana and shipped across India.",
  "storyTitle":"Chosen by Sana, worn every day",
