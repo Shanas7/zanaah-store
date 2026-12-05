@@ -14,7 +14,8 @@ The website for ZANAAH Clothing (Instagram [@zanaah.clothing](https://www.instag
 - Shawl loading animation and a 3D silk hero that reacts to the mouse and to scrolling
 - Shop with search, sorting, category filters, a wishlist, a product view with several photos, and a bag
 - Checkout by UPI QR code, with the order sent on WhatsApp or Instagram
-- Scroll animations: an arch that opens to full screen, a "hanging line" carousel and a silk thread that stitches down the page
+- Scroll animations: a 3D story where the silk changes fabric and the camera dives in, a rotating 3D boutique rail, an arch that opens to full screen, silk-wave headings and a silk thread that stitches down the page
+- A 3D shawl "stylist" beside the shop that takes the colour of the product you are looking at
 - A phone menu bar along the bottom of the screen; colours are Cosmic Latte `#B7A89A`, Mocha Cream `#E8DCC6` and Deep Burgundy `#722F37`
 
 ## Owner tools
