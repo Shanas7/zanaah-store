@@ -1,6 +1,6 @@
 import json, sys
 sp, out = sys.argv[1], sys.argv[2]
-G = json.load(open(sp+"/gen/gen.json")); G.update(json.load(open(sp+"/gen/gen2.json"))); I = json.load(open(sp+"/ig/imgs2.json"))
+G = json.load(open(sp+"/gen/gen3.json")); I = G
 def P(id,name,col,cat,price,colors,desc,img,mrp=0,more=(),badge=""):
     return {"badge":badge,"id":id,"name":name,"collection":col,"category":cat,"price":price,"mrp":mrp,"colors":colors,"desc":desc,"imgs":[G[id]]+[G[m] for m in more],"swatch":"#7d6a58","inStock":True,"checkPrice":True}
 products=[
