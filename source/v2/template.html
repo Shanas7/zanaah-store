@@ -965,7 +965,7 @@ function ghPublish(html){var br=GH.branch||"main",file=ghFile(GH.repo),base;
    .then(function(cm){return gh("PATCH","/git/refs/heads/"+br,{sha:cm.sha})})}
 function enableOwner(){canEdit=true;var tools=app.querySelector(".tools");if(tools&&!tools.querySelector(".ownerbtn")){var b=document.createElement("button");b.className="ownerbtn";b.setAttribute("data-act","studio");b.textContent="Manage store";tools.insertBefore(b,tools.firstChild)}var ol=app.querySelector(".ownerlink-wrap");if(ol)ol.remove()}
 function ghInit(){try{var g=JSON.parse(localStorage.getItem("zanaah-gh")||"null");if(g&&g.repo&&g.token){GH=g;enableOwner()}}catch(e){}}
-function ghSave(){var re=document.getElementById("gh-repo"),te=document.getElementById("gh-token");var repo=(re?re.value:"").trim().replace(/^https?:\/\/github\.com\//i,"").replace(/\.git$/,"").replace(/\/+$/,""),tok=(te?te.value:"").trim();
+function ghSave(){var re=document.getElementById("gh-repo"),te=document.getElementById("gh-token");var repo=(re?re.value:"").trim().replace(/^https?:\/\/([\w-]+)\.github\.io\/([\w.-]+).*$/i,"$1/$2").replace(/^https?:\/\/github\.com\//i,"").replace(/\.git$/,"").replace(/\/+$/,""),tok=(te?te.value:"").trim();
   ui.ghRepo=repo;ui.ghTok=tok;
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){ui.errors="Enter the repository as owner/name, for example Shanas7/zanaah-store.";renderLayer();return}
   if(!tok){ui.errors="Paste your GitHub token.";renderLayer();return}
