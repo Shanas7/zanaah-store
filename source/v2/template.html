@@ -957,7 +957,7 @@ function gh(method,path,body){return fetch("https://api.github.com/repos/"+GH.re
   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j&&j.message||("HTTP "+r.status));e.status=r.status;throw e}return j})})}
 function b64utf8(str){var bytes=new TextEncoder().encode(str),bin="",CH=0x8000;for(var i=0;i<bytes.length;i+=CH)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));return btoa(bin)}
 function ghFile(repo){var name=repo.split("/")[1],p=location.pathname;if(p.indexOf("/"+name+"/")===0)p=p.slice(name.length+1);else if(p==="/"+name)p="/";p=p.replace(/^\/+/,"");if(!p||/\/$/.test(p))p+="index.html";return p}
-function ghGuess(){var h=location.hostname;if(/\.github\.io$/i.test(h)){var u=h.split(".")[0],seg=location.pathname.split("/").filter(Boolean)[0];return u+"/"+(seg&&!/\.html?$/i.test(seg)?seg:h)}return ""}
+function ghGuess(){var h=location.hostname;if(/\.github\.io$/i.test(h)){var u=h.split(".")[0],seg=location.pathname.split("/").filter(Boolean)[0];return u+"/"+(seg&&!/\.html?$/i.test(seg)?seg:h)}return S().ghRepo||""}
 function ghPublish(html){var br=GH.branch||"main",file=ghFile(GH.repo),base;
   return gh("GET","/git/ref/heads/"+br).then(function(ref){base=ref.object.sha;return gh("GET","/git/commits/"+base)})
    .then(function(c){return gh("POST","/git/blobs",{content:b64utf8(html),encoding:"base64"}).then(function(b){return gh("POST","/git/trees",{base_tree:c.tree.sha,tree:[{path:file,mode:"100644",type:"blob",sha:b.sha}]})})})

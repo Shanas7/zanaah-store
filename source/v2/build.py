@@ -23,7 +23,7 @@ settings={"storeName":"ZANAAH","byline":"by Sana","tagline":"Premium everyday hi
  "storyTitle":"Chosen by Sana, worn every day",
  "story":"ZANAAH began with a simple wish: hijabs that feel premium on an ordinary Tuesday, not just on special days.\n\nEvery piece is picked by hand, felt, draped and tested before it reaches you. If it isn't soft, breathable and easy to style, it doesn't make the edit.",
  "signature":"Sana","mojaText":"Premium jersey hijabs. Stretchy, breathable and pin-free.","zeraText":"Exclusive organza shimmer and satin for days that deserve a little light.",
- "currency":"₹","delivery":60,"freeAbove":999,"upiId":"","payee":"Zanaah Clothing","qr":"","whatsapp":"917510489012","instagram":"zanaah.clothing",
+ "currency":"₹","delivery":60,"freeAbove":999,"upiId":"","payee":"Zanaah Clothing","qr":"","whatsapp":"917510489012","instagram":"zanaah.clothing","ghRepo":"Shanas7/zanaah-store",
  "storyImg":I["sana"],"mojaImg":G["mojaImg"],"zeraImg":G["zeraImg"]}
 data={"v":2,"settings":settings,"products":products}
 t=open(sp+"/template.html",encoding="utf8").read()
