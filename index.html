@@ -618,6 +618,22 @@ footer .mark{align-items:flex-start}footer .mark b{color:#fff}footer .mark i{col
   .house{min-height:260px}
 }
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){.s3d{height:270vh}.rot{height:200vh}}
+/* ---------- v13: owner Photos tab ---------- */
+.pmap{border:1px solid var(--line);padding:12px 14px;background:var(--bg)}
+.pmap summary{cursor:pointer;font-weight:600;font-size:14px;min-height:28px}
+.pmap ol{margin:10px 0 0;padding-left:22px;display:grid;gap:8px}
+.pmap li b{display:block;font-weight:600;font-size:14px}.pmap li span{color:var(--muted);font-size:13px}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.phcard{display:grid;gap:6px;align-content:start;border:1px solid var(--line);padding:8px;background:var(--bg)}
+.phcard .thumb{width:100%;position:relative}
+.phcard .thumb .cover{position:absolute;left:4px;top:4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:var(--burg);color:var(--cream);padding:2px 6px;z-index:1}
+.phcard b{font-size:14px;font-weight:600}
+.phcard .where{font-size:12px;color:var(--burg);line-height:1.45;margin:0;padding-left:16px;display:grid;gap:3px}
+.phcard span.where{padding-left:0}
+.phcard .btn{width:100%}
+.phhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.phhead b{font-family:var(--display);font-weight:500;font-size:19px}
+@media (max-width:760px){.phgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#layer .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}#layer .tabs::-webkit-scrollbar{display:none}#layer .tabs .chip{flex:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv.pre{opacity:1;transform:none}
@@ -1302,6 +1318,29 @@ function touchPick(id,quiet){var p=findP(id);if(!p)return;if(touchSim)touchSim.s
   app.querySelectorAll(".touch-pick .sw").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-id")===id))});
   var nw=app.querySelector(".touch-now");if(nw)nw.innerHTML='<span class="lbl">'+esc(({jersey:"Jersey",satin:"Satin",shimmer:"Shimmer",chiffon:"Chiffon & organza"})[fabricOf(p)])+'</span><b>'+esc(p.name)+'</b><small>'+esc([String(p.colors||"").split(",")[0].trim(),money(p.price)].filter(Boolean).join(" · "))+'</small><span class="ctas"><button class="btn small" data-act="view" data-id="'+esc(p.id)+'">View</button>'+(p.inStock?'<button class="btn small line" data-act="add" data-id="'+esc(p.id)+'">Add to bag</button>':'')+'</span>';
   if(!quiet&&touchSim)touchSim.kick()}
+/* ---------- v13: owner Photos tab — every photo and where it shows ---------- */
+function photosTabHtml(d){
+  var s=d.settings,ps=d.products,withImg=ps.filter(function(p){return imgsOf(p).length});
+  var catFirst={};withImg.forEach(function(p){if(p.category&&!catFirst[p.category])catFirst[p.category]=p.id});
+  var nCats=Object.keys(catFirst).length,rail={},ig={};withImg.slice(0,12).forEach(function(p){rail[p.id]=1});withImg.slice(0,6).forEach(function(p){ig[p.id]=1});
+  var map=[["Opening animation","3D, no photo"],["Top banner (ZANAAH name)","3D silk, no photo"],["The anatomy of a Zanaah hijab","3D silk in each item's shawl colour"],["Shop by style circles","Cover photo of the first item in each category"],["Our houses: MOJA & ZERA","MOJA banner, ZERA banner"],["Go on, touch it","3D shawl in each item's shawl colour"],["Shop hijabs","Every item's photos"],["The boutique rail","Cover photos of the first 12 items"],["Our story","Our story photo"],["How to order","No photo"],["On Instagram","Cover photos of the first 6 items"],["Checkout, step 2","Payment QR"]];
+  var h='<p class="note" style="margin:0">Every photo on your website, and exactly where it shows. Replace any photo here, then press Publish changes.</p>'+
+    '<details class="pmap"><summary>Page map: the sections from top to bottom</summary><ol>'+map.map(function(m){return '<li><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></li>'}).join("")+'</ol></details>';
+  h+='<h3 class="pth">Website photos</h3><div class="phgrid">'+
+    [["mojaImg","MOJA banner","Section 5, Our houses: left banner"],["zeraImg","ZERA banner","Section 5, Our houses: right banner"],["storyImg","Our story photo","Section 9, Our story: the photo beside the text"]].map(function(x){
+      return '<div class="phcard"><div class="thumb">'+img(s[x[0]],x[1])+'</div><b>'+esc(x[1])+'</b><span class="where">'+esc(x[2])+'</span><label class="btn small line" for="ph-'+x[0]+'" style="cursor:pointer">Replace</label><input id="ph-'+x[0]+'" data-photo="'+x[0]+'" type="file" accept="image/*" hidden></div>'}).join("")+
+    '<div class="phcard"><div class="thumb">'+(safeImg(s.qr)?img(s.qr,"Payment QR"):'<span class="note" style="padding:10px;display:block">No QR yet</span>')+'</div><b>Payment QR</b><span class="where">Checkout, step 2: customers scan it to pay</span><button class="btn small line" data-act="tab" data-v="pay">Change in Payment QR</button></div></div>';
+  h+='<h3 class="pth">Product photos</h3>';
+  if(!ps.length)h+='<div class="empty">No items yet.</div>';
+  ps.forEach(function(p){var ims=imgsOf(p);
+    h+='<div class="tcard"><div class="phhead"><b>'+esc(p.name)+'</b><button class="btn small line" data-act="editItem" data-id="'+esc(p.id)+'">Add or reorder photos</button></div>';
+    if(!ims.length){h+='<span class="note">No photos yet. Shows a plain colour in the shop until you add one.</span></div>';return}
+    h+='<div class="phgrid">'+ims.map(function(u,k){var where;
+      if(k===0){where=["Section 7, Shop hijabs: card photo"];if(catFirst[p.category]===p.id&&nCats>1)where.push("Section 4, Shop by style: "+p.category+" circle");if(rail[p.id])where.push("Section 8, Boutique rail");if(ig[p.id])where.push("Section 11, On Instagram");where.push("Product page: first photo (opens when tapped)")}
+      else{where=["Product page: photo "+(k+1)];if(k===1)where.push("Section 7 shop card, when hovered on a computer")}
+      return '<div class="phcard"><div class="thumb">'+(k===0?'<span class="cover">Cover</span>':'')+img(u,p.name+" photo "+(k+1))+'</div><b>Photo '+(k+1)+'</b><ul class="where"><li>'+where.map(esc).join("</li><li>")+'</li></ul><label class="btn small line" for="pp-'+esc(p.id)+'-'+k+'" style="cursor:pointer">Replace</label><input id="pp-'+esc(p.id)+'-'+k+'" data-pph="'+esc(p.id)+'|'+k+'" type="file" accept="image/*" hidden></div>'}).join("")+'</div></div>'});
+  return h;
+}
 /* ---------- hero slider ---------- */
 var hero={k:0,timer:0,dur:6000};
 function setupHero(){var sl=app.querySelectorAll(".slide");hero.k=0;clearInterval(hero.timer);if(sl.length<2)return;
@@ -1504,7 +1543,7 @@ function orderMsg(){
 function studioHtml(){
   var d=draft,s=d.settings;
   var h='<div class="shade"></div><aside class="drawer wide" data-keep="1" role="dialog" aria-label="Manage store"><div class="dhead"><h2>Manage store</h2><button class="x" data-act="closeStudio" aria-label="Close">×</button></div>'+
-    '<div class="ctas" style="padding-top:14px;justify-content:space-between"><div class="tabs">'+[["products","Items & prices"],["pay","Payment QR"],["photos","Photos"],["text","Page text"],["shop","Shop details"]].map(function(x){return '<button class="chip" data-act="tab" data-v="'+x[0]+'" aria-pressed="'+(ui.tab===x[0])+'">'+esc(x[1])+'</button>'}).join("")+'</div>'+
+    '<div class="ctas" style="padding-top:14px;justify-content:space-between"><div class="tabs">'+[["products","Items & prices"],["pay","Payment QR"],["photos","All photos"],["text","Page text"],["shop","Shop details"]].map(function(x){return '<button class="chip" data-act="tab" data-v="'+x[0]+'" aria-pressed="'+(ui.tab===x[0])+'">'+esc(x[1])+'</button>'}).join("")+'</div>'+
     (ui.tab==="products"?'<button class="btn small gold" data-act="newItem">+ Add item</button>':'')+'</div><div class="dbody">';
   if(ui.tab==="products"){
     var unset=d.products.filter(function(p){return p.checkPrice}).length;
@@ -1524,8 +1563,7 @@ function studioHtml(){
   }else if(ui.tab==="text"){
     h+=pageTextHtml(s);
   }else if(ui.tab==="photos"){
-    h+='<p class="note" style="margin:0">These images appear in the MOJA and ZERA banners and the story section. The 3D silk, the 3D story and the touchable shawl are animated, so they need no photos.</p><div class="slots">'+
-      [["storyImg","Our story"],["mojaImg","MOJA banner"],["zeraImg","ZERA banner"]].map(function(x){return '<div class="slot"><div class="thumb">'+img(s[x[0]],x[1])+'</div><span class="note">'+x[1]+'</span><label class="btn small line" for="ph-'+x[0]+'" style="cursor:pointer">Replace</label><input id="ph-'+x[0]+'" data-photo="'+x[0]+'" type="file" accept="image/*" hidden></div>'}).join("")+'</div>';
+    h+=photosTabHtml(d);
   }else{
     h+='<div class="two"><div class="field"><label for="s-name">Store name</label><input type="text" id="s-name" data-s="storeName" value="'+esc(s.storeName)+'"></div><div class="field"><label for="s-by">Byline</label><input type="text" id="s-by" data-s="byline" value="'+esc(s.byline)+'"></div></div>'+
       '<div class="field"><label for="s-tag">Small line above the name</label><input type="text" id="s-tag" data-s="tagline" value="'+esc(s.tagline)+'"></div>'+
@@ -1678,6 +1716,8 @@ document.addEventListener("change",function(ev){
     Promise.all(fl.map(function(f){return shrink(f,1000,"image/jpeg",.8)})).then(function(us){ui.edit.imgs=ui.edit.imgs.concat(us);renderLayer()}).catch(function(){toast("One of those files couldn't be read as an image.")})}
   if((k=t.getAttribute("data-rep"))&&t.files&&t.files[0]){shrink(t.files[0],1000,"image/jpeg",.8).then(function(u){ui.edit.imgs[+k]=u;renderLayer()}).catch(function(){toast("That file couldn't be read as an image.")})}
   if(t.id==="qr-file"&&t.files&&t.files[0]){shrink(t.files[0],700,"image/png").then(function(u){draft.settings.qr=u;ui.dirty=true;renderLayer();toast("QR updated. Publish to show customers.")}).catch(function(){toast("That file couldn't be read as an image.")})}
+  if((k=t.getAttribute("data-pph"))&&t.files&&t.files[0]&&draft){var pk=k.split("|"),pp=null;draft.products.forEach(function(q){if(q.id===pk[0])pp=q});var ix=+pk[1];
+    if(pp)shrink(t.files[0],1000,"image/jpeg",.8).then(function(u){var a=imgsOf(pp).slice();a[ix]=u;pp.imgs=a;delete pp.img;ui.dirty=true;renderLayer();toast("Photo replaced. Publish to show customers.")}).catch(function(){toast("That file couldn't be read as an image.")})}
   if((k=t.getAttribute("data-photo"))&&t.files&&t.files[0]){shrink(t.files[0],1200,"image/jpeg",.8).then(function(u){draft.settings[k]=u;ui.dirty=true;renderLayer();toast("Photo updated. Publish to show customers.")}).catch(function(){toast("That file couldn't be read as an image.")})}
 });
 document.addEventListener("keydown",function(ev){if(ev.key!=="Escape")return;if(ui.edit)ui.edit=null;else if(ui.studio){ui.studio=false;if(!ui.dirty)draft=null;renderPage()}else{ui.bag=false;ui.checkout=0}renderLayer()});
