@@ -585,6 +585,38 @@ footer .mark{align-items:flex-start}footer .mark b{color:#fff}footer .mark i{col
 .sh h2,.story h2,.s3d-copy h2,.touch-copy h2{transform-origin:0 100%;will-change:auto}
 .story,.how,.ig,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media (prefers-reduced-motion:no-preference){.s3d{height:360vh}.rot{height:240vh}}
+/* ---------- v12: phone first ---------- */
+.mbuy{display:none}
+.btn.line{display:inline-flex}
+.tag.save{color:var(--burg);background:#fff;font-weight:700}
+.touch-in>*,.wrap>*{min-width:0}
+@media (max-width:760px){
+  html{-webkit-tap-highlight-color:transparent}
+  button,a,select,input,label,textarea{touch-action:manipulation}
+  input,select,textarea{font-size:16px!important}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:2px 20px 6px;width:calc(100% + 40px)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;min-height:44px;padding:10px 18px;font-size:12px}
+  .toolbar{gap:8px}.srch{flex:1 1 100%;max-width:none}.srch input,.sort{min-height:46px}
+  .heart{width:42px;height:42px}
+  .card p{display:none}.card h3{font-size:19px}.card .col{font-size:11px}
+  .cardrow{display:none}
+  .mbuy{display:flex;width:100%;min-height:44px;font-size:12px;padding:10px 8px}
+  .lbl{font-size:12px;letter-spacing:.24em}
+  .btn.small{font-size:12px;min-height:42px}
+  footer a{padding:10px 0}.ownerlink{padding:10px 0;font-size:13px}
+  .pv-buy{position:sticky;bottom:-16px;background:var(--bg2);padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px));margin-bottom:-16px;z-index:2;box-shadow:0 -12px 18px -14px rgba(47,28,31,.35)}
+  .pv-buy .btn{min-height:52px}
+  .x{width:44px;height:44px}
+  .qty button{width:42px;height:42px}
+  .dfoot .btn{min-height:52px;width:100%}
+  .srch input{width:100%}
+  .dfoot .ctas{width:100%}
+  .buddy-tip{display:none}
+  .buddy-orb{width:52px;height:84px;border-radius:26px 26px 10px 10px}
+  .house{min-height:260px}
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){.s3d{height:270vh}.rot{height:200vh}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv.pre{opacity:1;transform:none}
@@ -738,7 +770,7 @@ function card(p){
     (p.inStock?'<div class="quick"><button class="btn small" data-act="add" data-id="'+esc(p.id)+'">Add to bag</button></div>':'')+'</div>'+
     '<div class="meta">'+(p.collection?'<span class="col">'+esc(p.collection)+'</span>':'')+'<h3>'+esc(p.name)+(p.colors&&String(p.colors).indexOf(",")<0?' <span style="color:var(--muted);font-style:italic">· '+esc(p.colors)+'</span>':'')+'</h3>'+(p.desc?'<p>'+esc(p.desc)+'</p>':'')+'</div>'+
     '<div class="price"><b>'+money(p.price)+'</b>'+(off?'<s>'+money(p.mrp)+'</s>':'')+'</div>'+
-    ((sel||p.inStock)?'<div class="cardrow">'+sel+(p.inStock?'<button class="btn small line touch" data-act="add" data-id="'+esc(p.id)+'">Add</button>':'')+'</div>':'')+'</article>';
+    ((sel||p.inStock)?'<div class="cardrow">'+sel+(p.inStock?'<button class="btn small line touch" data-act="add" data-id="'+esc(p.id)+'">Add</button>':'')+'</div>':'')+(p.inStock?'<button class="btn small mbuy" data-act="'+(colors.length>1?'view':'add')+'" data-id="'+esc(p.id)+'">'+(colors.length>1?'Choose colour':'Add to bag')+'</button>':'')+'</article>';
 }
 /* ---------- 3D silk engine (WebGL): hero, arch, shawl loader ---------- */
 var SM={tx:0,ty:0,mx:0,my:0,on:false};
@@ -791,7 +823,7 @@ var ARCH=[
 function persp(f,a,n,fa){var t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0]}
 function viewM(rx,ry,z){var cx=Math.cos(rx),sx=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry);return[cy,sx*sy,-cx*sy,0,0,cx,sx,0,sy,-sx*cy,cx*cy,0,0,0,-z,1]}
 function Silk(cv,scene,opts){
-  opts=opts||{};this.maxDpr=opts.maxDpr||1.25;this.q=1;this.fa=0;this.ft=0;
+  opts=opts||{};this.maxDpr=opts.maxDpr||((window.innerWidth||1000)<760?1:1.25);this.q=1;this.fa=0;this.ft=0;
   this.cv=cv;this.scene=scene;this.on=false;this.vis=true;this.t0=performance.now();var gl=null;
   try{gl=cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:true})||cv.getContext("experimental-webgl")}catch(e){}
   if(!gl){this.ok=false;return}
@@ -799,7 +831,7 @@ function Silk(cv,scene,opts){
   var pr=gl.createProgram();
   try{gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error("link")}catch(e){this.ok=false;return}
   gl.useProgram(pr);
-  var NU=opts.nu||200,NV=opts.nv||20,verts=[],idx=[],i,j;
+  var mob0=(window.innerWidth||1000)<760,NU=opts.nu||(mob0?140:200),NV=opts.nv||(mob0?16:20),verts=[],idx=[],i,j;
   for(j=0;j<=NV;j++)for(i=0;i<=NU;i++)verts.push(i/NU,j/NV*2-1);
   for(j=0;j<NV;j++)for(i=0;i<NU;i++){var k=j*(NU+1)+i;idx.push(k,k+1,k+NU+1,k+1,k+NU+2,k+NU+1)}
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
@@ -1096,7 +1128,7 @@ function makeIntroScene(cv,name,by,T,getBand){
     gl.uniformMatrix4fv(bu.model,false,model);gl.drawArrays(gl.TRIANGLES,0,n)}
   function frame(now){if(dead)return;raf=requestAnimationFrame(frame);
     if(last){var dt=now-last;if(dt<100){ft+=dt;fa++;if(fa>=30){if(ft/fa>26&&q>.7)q*=.85;fa=0;ft=0}}}last=now;
-    var t=RM?T:(now-t0)/1000,dpr=Math.min(window.devicePixelRatio||1,2)*(t>4.6?1:q),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);
+    var t=RM?T:(now-t0)/1000,dpr=Math.min(window.devicePixelRatio||1,(window.innerWidth||1000)<760?1.6:2)*(t>4.6?1:q),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);
     if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
     gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     var asp=w/h,kk=Math.max(1,.74/asp),proj=persp(.62,asp,.1,80),th=Math.tan(.31),Hc=cv.clientHeight||1,bd=getBand?getBand():{top:120,bot:150},tf=bd.top/Hc,bf=bd.bot/Hc,av=Math.max(.35,1-tf-bf),d0=Math.max(8.2,2.0*1.1/(th*av),1.6*1.12/(th*asp)),yc=(tf-bf)*d0*th;
@@ -1419,7 +1451,7 @@ function viewHtml(){
     '</div><div class="info"><h3>'+esc(p.name)+'</h3><div class="price"><b style="font-size:22px">'+money(p.price)+'</b>'+(off?'<s>'+money(p.mrp)+'</s><span class="lbl">Save '+off+'%</span>':'')+'</div>'+
     (p.desc?'<p class="note" style="font-size:15px;margin:0">'+esc(p.desc)+'</p>':'')+
     (colors.length>1?'<div class="field"><label for="col-'+esc(p.id)+'">Colour</label><select id="col-'+esc(p.id)+'">'+colors.map(function(c){return '<option>'+esc(c)+'</option>'}).join("")+'</select></div>':(colors[0]?'<span class="note">Colour: '+esc(colors[0])+'</span>':''))+
-    '<div style="display:flex;gap:10px">'+(p.inStock?'<button class="btn gold" style="flex:1" data-act="add" data-id="'+esc(p.id)+'">Add to bag · '+money(p.price)+'</button>':'<button class="btn" style="flex:1" disabled>Sold out</button>')+'<button class="btn line" data-act="wish" data-id="'+esc(p.id)+'" aria-pressed="'+wished(p.id)+'" aria-label="Save to wishlist" style="padding:0 16px;color:var(--burg)">'+(wished(p.id)?'♥ Saved':'♡ Save')+'</button></div>'+
+    '<div class="pv-buy" style="display:flex;gap:10px">'+(p.inStock?'<button class="btn gold" style="flex:1" data-act="add" data-id="'+esc(p.id)+'">Add to bag · '+money(p.price)+'</button>':'<button class="btn" style="flex:1" disabled>Sold out</button>')+'<button class="btn line" data-act="wish" data-id="'+esc(p.id)+'" aria-pressed="'+wished(p.id)+'" aria-label="Save to wishlist" style="padding:0 16px;color:var(--burg)">'+(wished(p.id)?'♥ Saved':'♡ Save')+'</button></div>'+
     '<div class="trust" style="margin-top:4px"><span>'+ICON.ship+'Ships across India</span><span>'+ICON.upi+'Pay by UPI</span></div></div></div></div></aside>';
 }
 function bagHtml(){
@@ -1440,7 +1472,7 @@ function checkoutHtml(){
     h+='<div class="field"><label for="f-name">Full name</label><input type="text" id="f-name" data-f="name" value="'+esc(f.name)+'" autocomplete="name"></div>'+
       '<div class="field"><label for="f-phone">Phone (WhatsApp)</label><input type="tel" id="f-phone" data-f="phone" value="'+esc(f.phone)+'" autocomplete="tel"></div>'+
       '<div class="field"><label for="f-addr">Address</label><textarea id="f-addr" data-f="addr" autocomplete="street-address">'+esc(f.addr)+'</textarea></div>'+
-      '<div class="two"><div class="field"><label for="f-city">City</label><input type="text" id="f-city" data-f="city" value="'+esc(f.city)+'"></div><div class="field"><label for="f-pin">PIN code</label><input type="text" id="f-pin" data-f="pin" inputmode="numeric" value="'+esc(f.pin)+'"></div></div>'+
+      '<div class="two"><div class="field"><label for="f-city">City</label><input type="text" id="f-city" data-f="city" value="'+esc(f.city)+'" autocomplete="address-level2"></div><div class="field"><label for="f-pin">PIN code</label><input type="text" id="f-pin" data-f="pin" inputmode="numeric" maxlength="6" value="'+esc(f.pin)+'" autocomplete="postal-code"></div></div>'+
       '<div class="field"><label for="f-note">Note (optional)</label><input type="text" id="f-note" data-f="note" value="'+esc(f.note)+'"></div>'+(ui.errors?'<div class="err" role="alert">'+esc(ui.errors)+'</div>':'');
   }else if(st===2){
     var qr=safeImg(s.qr);
