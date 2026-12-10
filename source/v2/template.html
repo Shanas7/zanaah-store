@@ -652,6 +652,19 @@ footer .mark{align-items:flex-start}footer .mark b{color:#fff}footer .mark i{col
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv.pre{opacity:1;transform:none}
 }
+
+.house .go{color:#f6ead6;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid rgba(246,234,214,.55);padding-bottom:4px;justify-self:start;font-weight:600}
+.house .ds{color:rgba(255,255,255,.9)}
+@media (max-width:700px){
+ .drawer .line{grid-template-columns:64px minmax(0,1fr);row-gap:8px;align-items:start}
+ .drawer .line .qty{grid-column:2;justify-self:start}
+ .drawer .line b{font-size:15px;line-height:1.3}
+ .toast{top:calc(env(safe-area-inset-top,0px) + 70px);bottom:auto}
+ .buddy{bottom:calc(env(safe-area-inset-bottom,0px) + 88px);right:10px}
+ .buddy-orb{width:48px;height:80px;border-radius:24px 24px 10px 10px}
+ body.nobuddy .buddy{opacity:0!important;pointer-events:none}
+ body.nobuddy .buddy .buddy-orb{pointer-events:none}
+}
 </style>
 <div id="app"></div>
 <div id="layer"></div>
@@ -681,6 +694,19 @@ function toast(m){var t=document.createElement("div");t.className="toast";t.setA
 function img(src,alt,extra){src=safeImg(src);return src?'<img src="'+esc(src)+'" alt="'+esc(alt||"")+'" loading="lazy" decoding="async"'+(extra||"")+'>':""}
 function imgsOf(p){var a=Array.isArray(p.imgs)?p.imgs:(p.img?[p.img]:[]);return a.filter(function(u){return safeImg(u)})}
 function pic(p){var src=imgsOf(p)[0]||"";return src?'<img src="'+esc(src)+'" alt="'+esc(p.name)+'" loading="lazy">':'<div class="drape" style="--sw:'+esc(/^#[0-9a-f]{3,8}$/i.test(p.swatch||"")?p.swatch:"#7d6a58")+'" role="img" aria-label="'+esc(p.name)+'"></div>'}
+
+function waPretty(){var n=waNum();return /^91\d{10}$/.test(n)?"+91 "+n.slice(2,7)+" "+n.slice(7):"+"+n}
+var TINT={};
+function colOf(p){return TINT[p.id]||p.swatch}
+function needTint(p){var s=String(p.swatch||"").toLowerCase();return(!s||s==="#7d6a58")&&imgsOf(p)[0]}
+function dominantHex(im){var c=document.createElement("canvas"),W=48,H=48;c.width=W;c.height=H;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,W,H);var d=x.getImageData(0,0,W,H).data,B={},best=null;
+  for(var i=0;i<d.length;i+=4){var r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mn>222)continue;var sat=mx?(mx-mn)/mx:0;
+    var skin=r>95&&g>40&&b>20&&r>g&&r>b&&(r-g)>15&&(r-b)>15&&sat<.6&&sat>.12&&mx>120;var w=(skin?.25:1)*(.35+sat);var k=(r>>5)+"-"+(g>>5)+"-"+(b>>5);var o=B[k]||(B[k]={w:0,r:0,g:0,b:0});o.w+=w;o.r+=r*w;o.g+=g*w;o.b+=b*w;if(!best||o.w>best.w)best=o}
+  if(!best)return null;function h(v){v=Math.round(v/best.w);return("0"+v.toString(16)).slice(-2)}return"#"+h(best.r)+h(best.g)+h(best.b)}
+function tintAll(cb){var ps=view().products.filter(function(p){return needTint(p)&&!TINT[p.id]}),n=ps.length;if(!n){cb&&cb();return}
+  ps.forEach(function(p){var im=new Image();im.onload=function(){try{var hx=dominantHex(im);if(hx)TINT[p.id]=hx}catch(e){}if(--n===0)cb&&cb()};im.onerror=function(){if(--n===0)cb&&cb()};im.src=imgsOf(p)[0]})}
+function retint(){app.querySelectorAll(".touch-pick .sw").forEach(function(b){var p=findP(b.getAttribute("data-id"));if(p)b.style.setProperty("--c",colOf(p))});var on=app.querySelector('.touch-pick .sw[aria-pressed="true"]');if(on&&touchSim)touchPick(on.getAttribute("data-id"),true)}
+var nbObs=null;function watchBuddy(){if(nbObs)nbObs.disconnect();if(!("IntersectionObserver"in window))return;var vis=new Set();nbObs=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});document.body.classList.toggle("nobuddy",vis.size>0)},{rootMargin:"-10% 0px -10% 0px"});app.querySelectorAll("#grid,.touch,.how,footer").forEach(function(el){nbObs.observe(el)})}
 function waNum(){return String(S().whatsapp||"").replace(/\D/g,"")}
 
 /* ---------- logo ---------- */
@@ -767,7 +793,7 @@ function renderPage(){
   h+='</main>';
   h+='<footer><div class="wrap"><div><a class="mark" href="#top"><b>'+esc(name)+'</b><i>'+esc(s.byline||"")+'</i></a><p style="max-width:36ch;margin-top:16px">'+esc(s.tagline||"")+'. Soft, comfortable and easy to style. Ships across India.</p></div>'+
     '<div><h4>Shop</h4><a href="#shop">All hijabs</a><a href="#houses">MOJA jersey</a><a href="#houses">ZERA shimmer &amp; satin</a><a href="#how">How to order</a></div>'+
-    '<div><h4>Contact</h4>'+(wa?'<a href="'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp +'+esc(waNum())+'</a>':'')+(ig?'<a href="'+esc(ig)+'" target="_blank" rel="noopener">Instagram @'+esc(s.instagram)+'</a>':'')+'<a href="#how">Payments by UPI</a></div>'+
+    '<div><h4>Contact</h4>'+(wa?'<a href="'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp '+esc(waPretty())+'</a>':'')+(ig?'<a href="'+esc(ig)+'" target="_blank" rel="noopener">Instagram @'+esc(s.instagram)+'</a>':'')+'<a href="#how">Payments by UPI</a></div>'+
     '<div class="fine"><span>© '+new Date().getFullYear()+' '+esc(s.payee||"Zanaah Clothing")+'</span><span>Made with care in India'+(canEdit||(window.claude&&window.claude.use)?'':'<span class="ownerlink-wrap"> · <button class="ownerlink" data-act="ownerLogin">Owner login</button></span>')+'</span></div></div></footer>';
   h+='<nav class="bnav" aria-label="Quick links"><a href="#top">'+SV.home+'Home</a><a href="#shop">'+SV.grid+'Shop</a><button data-act="search">'+SV.search+'Search</button><button data-act="wishOpen">'+SV.heart+'Saved<span class="n" id="wishn2" data-z="'+(wish.length?0:1)+'">'+wish.length+'</span></button><button data-act="bag">'+SV.bag+'Bag<span class="n" id="bagn2" data-z="'+(t.count?0:1)+'">'+t.count+'</span></button></nav>';
   app.innerHTML=h;
@@ -942,7 +968,7 @@ function railHtml(v){
 var s3dSilk=null;
 function s3dScene(){
   var prods=view().products.filter(function(p){return p.swatch}).slice(0,7);if(!prods.length)prods=[{swatch:"#c99a52",name:""}];
-  var K=prods.length,slots=prods.map(function(p,k){return{y:K>1?1.9-k*3.8/(K-1):0,col:hexRGB(p.swatch),sp:isShiny(p)?1.4:0}});
+  var K=prods.length,slots=prods.map(function(p,k){return{y:K>1?1.9-k*3.8/(K-1):0,col:hexRGB(colOf(p)),sp:isShiny(p)?1.4:0}});
   function lit(c){return c.map(function(v){return Math.min(1,v*1.08+.05)})}
   function dk(c){return c.map(function(v){return v*.55})}
   var M=[{col:[.62,.17,.24],col2:[.36,.07,.12],w:1.3,off:[0,-.1,0],tw:1.0,spec:1.0,sp:0,seed:.4},{col:[.96,.93,.87],col2:[.80,.75,.68],w:1.6,off:[0,.1,.2],tw:3.0,spec:.55,sp:0,seed:.4},{col:[.97,.85,.60],col2:[.80,.60,.32],w:1.5,off:[0,0,0],tw:1.6,spec:1.3,sp:2.6,seed:.4}];
@@ -1009,7 +1035,7 @@ function setupBuddy(){
   if(buddy.sk.ok){if(buddy.sk.io)buddy.sk.io.disconnect();buddy.sk.vis=false}else el.classList.add("nogl");
   document.addEventListener("mouseover",function(e){var c=e.target.closest&&e.target.closest(".card,.rcard");buddy.hovering=!!c;if(!c)return;var id=c.getAttribute("data-id");if(!id){var b=c.querySelector("[data-id]");id=b&&b.getAttribute("data-id")}if(id)buddyTarget(id)},{passive:true});
 }
-function buddyTarget(id){if(!buddy.el||!id||id===buddy.target)return;var p=findP(id);if(!p)return;buddy.target=id;buddy.tcol=hexRGB(p.swatch);buddy.tsp=isShiny(p)?1.4:0;
+function buddyTarget(id){if(!buddy.el||!id||id===buddy.target)return;var p=findP(id);if(!p)return;buddy.target=id;buddy.tcol=hexRGB(colOf(p));buddy.tsp=isShiny(p)?1.4:0;
   var tip=buddy.el.querySelector(".buddy-tip");tip.querySelector("b").textContent=p.name;tip.querySelector("small").textContent=[String(p.colors||"").split(",")[0].trim()||p.category||"",money(p.price)].filter(Boolean).join(" · ");
   var orb=buddy.el.querySelector(".buddy-orb");orb.setAttribute("data-id",id);orb.setAttribute("aria-label","See "+p.name);
   buddy.el.classList.remove("say");void buddy.el.offsetWidth;buddy.el.classList.add("say");clearTimeout(buddy.tt);buddy.tt=setTimeout(function(){buddy.el.classList.remove("say")},2600)}
@@ -1318,7 +1344,7 @@ function touchHtml(v){
   var ps=v.products.filter(function(p){return p.swatch}).slice(0,12);if(!ps.length)return "";
   return '<section class="touch" id="touch" aria-label="Touch the fabric"><div class="wrap touch-in"><div class="touch-copy rv"><span class="lbl">Feel the drape</span><h2>Go on, <em>touch it.</em></h2>'+
     '<p>Grab the shawl, flick it, let it swing. Pick a colour and the fabric changes, from heavy jersey to floaty chiffon.</p>'+
-    '<div class="touch-pick" role="group" aria-label="Choose a hijab">'+ps.map(function(p){return '<button class="sw" data-act="touchPick" data-id="'+esc(p.id)+'" aria-pressed="false" title="'+esc(p.name)+'" aria-label="'+esc(p.name+(p.colors?", "+String(p.colors).split(",")[0].trim():""))+'" style="--c:'+esc(/^#[0-9a-f]{6}$/i.test(p.swatch)?p.swatch:"#b08a5a")+'"></button>'}).join("")+'</div>'+
+    '<div class="touch-pick" role="group" aria-label="Choose a hijab">'+ps.map(function(p){return '<button class="sw" data-act="touchPick" data-id="'+esc(p.id)+'" aria-pressed="false" title="'+esc(p.name)+'" aria-label="'+esc(p.name+(p.colors?", "+String(p.colors).split(",")[0].trim():""))+'" style="--c:'+esc(/^#[0-9a-f]{6}$/i.test(colOf(p))?colOf(p):"#b08a5a")+'"></button>'}).join("")+'</div>'+
     '<div class="touch-now" aria-live="polite"></div></div>'+
     '<div class="touch-stage"><canvas class="touchgl" role="img" aria-label="A shawl hanging on a gold rail. Drag it to move it."></canvas><span class="touch-floor" aria-hidden="true"></span><span class="touch-hint" aria-hidden="true"><span class="hint-m">Drag the fabric</span><span class="hint-t">Swipe sideways across the fabric</span></span></div></div></section>';
 }
@@ -1327,8 +1353,9 @@ function setupTouch(){
   var cv=app.querySelector(".touchgl");if(!cv)return;
   var sim=new TouchCloth(cv);if(!sim.ok){cv.closest(".touch").classList.add("nogl");return}
   touchSim=sim;var ps=view().products.filter(function(p){return p.swatch});var first=ps.filter(function(p){return fabricOf(p)==="shimmer"})[0]||ps[0];if(first)touchPick(first.id,true);
+  tintAll(retint);watchBuddy();
 }
-function touchPick(id,quiet){var p=findP(id);if(!p)return;if(touchSim)touchSim.setFabric(hexRGB(p.swatch),fabricOf(p));
+function touchPick(id,quiet){var p=findP(id);if(!p)return;if(touchSim)touchSim.setFabric(hexRGB(colOf(p)),fabricOf(p));
   app.querySelectorAll(".touch-pick .sw").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-id")===id))});
   var nw=app.querySelector(".touch-now");if(nw)nw.innerHTML='<span class="lbl">'+esc(({jersey:"Jersey",satin:"Satin",shimmer:"Shimmer",chiffon:"Chiffon & organza"})[fabricOf(p)])+'</span><b>'+esc(p.name)+'</b><small>'+esc([String(p.colors||"").split(",")[0].trim(),money(p.price)].filter(Boolean).join(" · "))+'</small><span class="ctas"><button class="btn small" data-act="view" data-id="'+esc(p.id)+'">View</button>'+(p.inStock?'<button class="btn small line" data-act="add" data-id="'+esc(p.id)+'">Add to bag</button>':'')+'</span>';
   if(!quiet&&touchSim)touchSim.kick()}
