@@ -1674,10 +1674,10 @@ document.addEventListener("change",function(ev){
   if(t.id==="sort"){ui.sort=t.value;renderGrid();return}
   if(t.getAttribute("data-price")){renderLayer();return}
   if(t.id==="e-img"&&t.files&&t.files.length){var room=6-ui.edit.imgs.length,fl=[].slice.call(t.files,0,room);if(t.files.length>room)toast("Up to 6 photos per item. Added the first "+room+".");
-    Promise.all(fl.map(function(f){return shrink(f,1400,"image/jpeg",.86)})).then(function(us){ui.edit.imgs=ui.edit.imgs.concat(us);renderLayer()}).catch(function(){toast("One of those files couldn't be read as an image.")})}
-  if((k=t.getAttribute("data-rep"))&&t.files&&t.files[0]){shrink(t.files[0],1400,"image/jpeg",.86).then(function(u){ui.edit.imgs[+k]=u;renderLayer()}).catch(function(){toast("That file couldn't be read as an image.")})}
+    Promise.all(fl.map(function(f){return shrink(f,1000,"image/jpeg",.8)})).then(function(us){ui.edit.imgs=ui.edit.imgs.concat(us);renderLayer()}).catch(function(){toast("One of those files couldn't be read as an image.")})}
+  if((k=t.getAttribute("data-rep"))&&t.files&&t.files[0]){shrink(t.files[0],1000,"image/jpeg",.8).then(function(u){ui.edit.imgs[+k]=u;renderLayer()}).catch(function(){toast("That file couldn't be read as an image.")})}
   if(t.id==="qr-file"&&t.files&&t.files[0]){shrink(t.files[0],700,"image/png").then(function(u){draft.settings.qr=u;ui.dirty=true;renderLayer();toast("QR updated. Publish to show customers.")}).catch(function(){toast("That file couldn't be read as an image.")})}
-  if((k=t.getAttribute("data-photo"))&&t.files&&t.files[0]){shrink(t.files[0],1600,"image/jpeg",.86).then(function(u){draft.settings[k]=u;ui.dirty=true;renderLayer();toast("Photo updated. Publish to show customers.")}).catch(function(){toast("That file couldn't be read as an image.")})}
+  if((k=t.getAttribute("data-photo"))&&t.files&&t.files[0]){shrink(t.files[0],1200,"image/jpeg",.8).then(function(u){draft.settings[k]=u;ui.dirty=true;renderLayer();toast("Photo updated. Publish to show customers.")}).catch(function(){toast("That file couldn't be read as an image.")})}
 });
 document.addEventListener("keydown",function(ev){if(ev.key!=="Escape")return;if(ui.edit)ui.edit=null;else if(ui.studio){ui.studio=false;if(!ui.dirty)draft=null;renderPage()}else{ui.bag=false;ui.checkout=0}renderLayer()});
 
