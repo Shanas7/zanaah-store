@@ -23,8 +23,8 @@ The website for ZANAAH Clothing (Instagram [@zanaah.clothing](https://www.instag
 
 **Manage store** lets you add, edit, duplicate, reorder and remove items, change prices and photos, set each item's 3D shawl colour, upload the UPI QR code, and edit the shop text, the 3D story chapters and the ordering steps.
 
-- **On the live site (zanaahbysana.pages.dev):** click **Owner login** in the footer (or open the site with `#owner` at the end of the address) and paste a fine-grained GitHub token that has **Contents: Read and write** on this repository. **Publish changes** then commits the updated page to this repository, and GitHub Pages updates the live site about a minute later. The token is kept only in that browser.
-- **As a Claude artifact:** Manage store appears for the owner and publishes a new version of the artifact.
+- **On the live site (zanaahbysana.pages.dev):** tap **Owner login** in the footer (or add `#owner` to the address) and log in with the owner username and password. Manage store then shows **Orders** (order history), and **Publish changes** saves through the server, which holds the GitHub token. Every new order can also arrive as a Telegram message. One-time setup: see [SETUP-OWNER.md](SETUP-OWNER.md).
+
 
 ## Rebuilding
 

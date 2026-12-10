@@ -634,6 +634,21 @@ footer .mark{align-items:flex-start}footer .mark b{color:#fff}footer .mark i{col
 .phhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .phhead b{font-family:var(--display);font-weight:500;font-size:19px}
 @media (max-width:760px){.phgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#layer .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}#layer .tabs::-webkit-scrollbar{display:none}#layer .tabs .chip{flex:none}}
+/* ---------- v14: orders ---------- */
+.ohead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ofilter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.ofilter::-webkit-scrollbar{display:none}.ofilter .chip{flex:none}
+.olist{display:grid;gap:12px}
+.ocard{border:1px solid var(--line);border-left:4px solid var(--burg);background:var(--bg);padding:14px;display:grid;gap:6px}
+.ocard.st-paid{border-left-color:#3d7a52}.ocard.st-shipped{border-left-color:#4a6fa5}.ocard.st-done{border-left-color:var(--latte)}.ocard.st-cancelled{border-left-color:#999;opacity:.7}
+.otop{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}.otop b{color:var(--ivory);letter-spacing:.04em}
+.oname{font-family:var(--display);font-size:20px;line-height:1.1}
+.ophone a{color:var(--burg);font-weight:600;text-decoration:none;font-size:15px}
+.oitems{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.oitems li,.ototal{display:flex;justify-content:space-between;gap:10px}
+.ototal{border-top:1px solid var(--line);padding-top:6px;font-size:14px}.ototal b{font-size:16px}
+.oaddr{font-size:13px;color:var(--muted);line-height:1.5}
+.oact{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.oact select{flex:1;min-width:180px;min-height:44px}.oact .btn{min-height:44px}
+#li-form .btn{width:100%;min-height:50px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv.pre{opacity:1;transform:none}
@@ -1341,6 +1356,57 @@ function photosTabHtml(d){
       return '<div class="phcard"><div class="thumb">'+(k===0?'<span class="cover">Cover</span>':'')+img(u,p.name+" photo "+(k+1))+'</div><b>Photo '+(k+1)+'</b><ul class="where"><li>'+where.map(esc).join("</li><li>")+'</li></ul><label class="btn small line" for="pp-'+esc(p.id)+'-'+k+'" style="cursor:pointer">Replace</label><input id="pp-'+esc(p.id)+'-'+k+'" data-pph="'+esc(p.id)+'|'+k+'" type="file" accept="image/*" hidden></div>'}).join("")+'</div></div>'});
   return h;
 }
+/* ---------- v14: owner login (username + password), orders, Telegram ---------- */
+var SRV=false;
+function api(path,o){o=o||{};var h={};if(o.json!==undefined)h["content-type"]="application/json";else if(o.text!==undefined)h["content-type"]="text/plain";
+  return fetch("/api/"+path,{method:o.method||"GET",headers:h,body:o.json!==undefined?JSON.stringify(o.json):o.text,credentials:"same-origin",cache:"no-store"})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||("HTTP "+r.status));e.status=r.status;e.code=j.error;throw e}return j})})}
+function onWeb(){return !(window.claude&&window.claude.use)&&/^https?:$/.test(location.protocol)}
+function srvInit(){try{localStorage.removeItem("zanaah-gh")}catch(e){}if(!onWeb())return;
+  api("me").then(function(j){if(j.owner){SRV=true;ui.tg=!!j.tg;ui.srv=j;ui.ghLogin=false;enableOwner();if(location.hash==="#owner"&&!ui.studio){draft=JSON.parse(JSON.stringify(state));ui.dirty=false;ui.studio=true;ui.tab="orders";loadOrders();renderPage();renderLayer()}}}).catch(function(){})}
+function loginHtml(){
+  return '<div class="shade" data-act="closeGh"></div><aside class="drawer" role="dialog" aria-label="Owner login"><div class="dhead"><h2>Owner login</h2><button class="x" data-act="closeGh" aria-label="Close">×</button></div>'+
+  '<form id="li-form" class="dbody" autocomplete="on"><p class="note" style="margin:0">Log in to manage products, photos and orders.</p>'+
+  '<div class="field"><label for="li-user">Username</label><input type="text" id="li-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(ui.liUser||"")+'"></div>'+
+  '<div class="field"><label for="li-pass">Password</label><input type="password" id="li-pass" name="password" autocomplete="current-password"></div>'+
+  (ui.errors?'<div class="err" role="alert">'+esc(ui.errors)+'</div>':'')+
+  '<button class="btn gold" type="submit"'+(ui.ghBusy?' disabled':'')+'>'+(ui.ghBusy?'Checking…':'Log in')+'</button>'+
+  '<p class="note" style="margin:0">Your browser can save the password for next time. You stay logged in on this device for 30 days.</p></form></aside>'}
+function srvLogin(){var u=(document.getElementById("li-user")||{}).value||"",p=(document.getElementById("li-pass")||{}).value||"";ui.liUser=u;
+  if(!u.trim()||!p){ui.errors="Enter your username and password.";renderLayer();return}
+  ui.ghBusy=true;ui.errors="";renderLayer();
+  api("login",{method:"POST",json:{username:u.trim(),password:p}}).then(function(){return api("me")}).then(function(j){
+    SRV=true;ui.tg=!!j.tg;ui.srv=j;ui.ghBusy=false;ui.ghLogin=false;enableOwner();draft=JSON.parse(JSON.stringify(state));ui.dirty=false;ui.studio=true;ui.tab="orders";loadOrders();renderPage();renderLayer();toast("Welcome back. You're logged in.")})
+  .catch(function(e){ui.ghBusy=false;ui.errors=e.code==="wrong"?"That username or password is wrong.":e.code==="locked"?"Too many wrong tries. Wait 15 minutes, then try again.":(e.code==="not_setup"||e.status===404||e.status===405)?"Owner login isn't switched on for this website yet. Add ADMIN_USER and ADMIN_PASSWORD in Cloudflare.":"Couldn't log in. Check your connection and try again.";renderLayer()})}
+function srvLogout(){api("logout",{method:"POST"}).catch(function(){}).then(function(){SRV=false;if(!artifactApi)canEdit=false;draft=null;ui.studio=false;ui.dirty=false;ui.errors="";ui.orders=null;renderPage();renderLayer();toast("Logged out on this device.")})}
+function loadOrders(){ui.orders=null;ui.ordErr="";api("orders").then(function(j){ui.orders=j.orders||[];if(ui.studio&&ui.tab==="orders")renderLayer()})
+  .catch(function(e){ui.orders=[];ui.ordErr=e.code==="no_kv"?"Order storage isn't connected yet: add the ORDERS binding in Cloudflare.":e.status===401?"You were logged out. Close this and log in again.":"Couldn't load orders. Check your connection and tap Refresh.";if(ui.studio)renderLayer()})}
+var OST=[["new","New: check payment"],["paid","Payment received"],["shipped","Shipped"],["done","Delivered"],["cancelled","Cancelled"]];
+function waLink(phone){var d=String(phone||"").replace(/\D/g,"");if(d.length===10)d="91"+d;return d.length>=11?"https://wa.me/"+d:""}
+function ordersHtml(){var o=ui.orders,s=ui.srv||{};
+  var h='<div class="ohead"><p class="note" style="margin:0">Every order placed on your website, newest first. Orders are saved when the customer taps “I&rsquo;ve paid”.</p><button class="btn small line" data-act="ordRefresh">Refresh</button></div>';
+  if(s.kv===false)h+='<div class="banner" style="display:block"><b>Order history isn&rsquo;t connected yet.</b> In Cloudflare, add a KV binding named ORDERS to this project.</div>';
+  else if(ui.tg)h+='<div class="banner"><span>Telegram alerts are on: you get a message for every order.</span><button class="btn small line" data-act="tgLink">Send a test</button></div>';
+  else h+='<div class="banner" style="display:block"><b>Get a Telegram message for every new order</b><p class="note" style="margin:6px 0 10px">'+(s.bot===false?'First add your bot token (TELEGRAM_BOT_TOKEN) in Cloudflare. Then ':'')+'Open your Zanaah bot in Telegram, press <b>Start</b>, then tap the button below.</p><button class="btn small gold" data-act="tgLink">Connect Telegram</button></div>';
+  if(ui.ordErr)h+='<div class="err" role="alert">'+esc(ui.ordErr)+'</div>';
+  if(!o)return h+'<p class="note">Loading orders…</p>';
+  if(!o.length)return h+(ui.ordErr?'':'<div class="empty">No orders yet. New orders show up here.</div>');
+  var cnt={};o.forEach(function(x){cnt[x.status]=(cnt[x.status]||0)+1});var f=ui.ordF||"all";
+  h+='<div class="tabs ofilter">'+[["all","All ("+o.length+")"]].concat(OST.filter(function(st){return cnt[st[0]]}).map(function(st){return[st[0],st[1].split(":")[0]+" ("+cnt[st[0]]+")"]})).map(function(x){return '<button class="chip" data-act="ordF" data-v="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+esc(x[1])+'</button>'}).join("")+'</div>';
+  h+='<div class="olist">'+o.filter(function(x){return f==="all"||x.status===f}).map(function(x){var c=x.customer||{},wl=waLink(c.phone),d=new Date(x.at);
+    return '<div class="ocard st-'+esc(x.status)+'"><div class="otop"><b>'+esc(x.id)+'</b><span>'+esc(d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}))+'</span></div>'+
+      '<div class="oname">'+esc(c.name)+'</div><div class="ophone"><a href="tel:'+esc(String(c.phone||"").replace(/[^\d+]/g,""))+'">'+esc(c.phone)+'</a></div>'+
+      '<ul class="oitems">'+(x.items||[]).map(function(it){return '<li><span>'+esc(it.qty+" × "+it.name+(it.color?" ("+it.color+")":""))+'</span><b>'+money(it.price*it.qty)+'</b></li>'}).join("")+'</ul>'+
+      '<div class="ototal"><span>Total'+(x.del?' (incl. '+money(x.del)+' delivery)':'')+'</span><b>'+money(x.total)+'</b></div>'+
+      '<div class="oaddr">'+esc([c.addr,c.city,c.pin].filter(Boolean).join(", "))+(c.note?'<br><i>Note: '+esc(c.note)+'</i>':'')+'</div>'+
+      '<div class="oact"><select data-ost="'+esc(x.key)+'" aria-label="Status of order '+esc(x.id)+'">'+OST.map(function(st){return '<option value="'+st[0]+'"'+(x.status===st[0]?' selected':'')+'>'+esc(st[1])+'</option>'}).join("")+'</select>'+
+      (wl?'<a class="btn small line" href="'+esc(wl)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div></div>'}).join("")+'</div>';
+  return h}
+function tgLink(){toast("Connecting Telegram…");api("telegram",{method:"POST"}).then(function(j){ui.tg=true;toast(j.test?"Done. Check Telegram for a test message.":"Telegram connected.");renderLayer()})
+  .catch(function(e){toast(e.code==="no_bot"?"Add TELEGRAM_BOT_TOKEN in Cloudflare first.":e.code==="no_chat"?"Open your bot in Telegram, press Start, then try again.":e.code==="no_kv"?"Connect the ORDERS storage in Cloudflare first.":"Couldn't reach Telegram. Try again.")})}
+function postOrder(){if(!onWeb()||!ui.order||ui.orderSent===ui.order)return;var t=totals(),f=ui.form||{};
+  var items=cartLines().map(function(x){return{name:x.p.name,color:x.l.color||"",qty:x.l.qty,price:x.p.price}});if(!items.length)return;
+  api("order",{method:"POST",json:{id:ui.order,customer:{name:f.name||"",phone:f.phone||"",addr:f.addr||"",city:f.city||"",pin:f.pin||"",note:f.note||""},items:items,del:t.del}}).then(function(){ui.orderSent=ui.order}).catch(function(){})}
 /* ---------- hero slider ---------- */
 var hero={k:0,timer:0,dur:6000};
 function setupHero(){var sl=app.querySelectorAll(".slide");hero.k=0;clearInterval(hero.timer);if(sl.length<2)return;
@@ -1468,7 +1534,7 @@ function renderLayer(){
   var h="";
   if(ui.view&&findP(ui.view))h+=viewHtml();
   if(ui.wish)h+=wishHtml();
-  if(ui.ghLogin)h+=ghLoginHtml();
+  if(ui.ghLogin)h+=loginHtml();
   if(ui.bag)h+=bagHtml();
   if(ui.checkout)h+=checkoutHtml();
   if(ui.studio)h+=studioHtml();
@@ -1543,7 +1609,7 @@ function orderMsg(){
 function studioHtml(){
   var d=draft,s=d.settings;
   var h='<div class="shade"></div><aside class="drawer wide" data-keep="1" role="dialog" aria-label="Manage store"><div class="dhead"><h2>Manage store</h2><button class="x" data-act="closeStudio" aria-label="Close">×</button></div>'+
-    '<div class="ctas" style="padding-top:14px;justify-content:space-between"><div class="tabs">'+[["products","Items & prices"],["pay","Payment QR"],["photos","All photos"],["text","Page text"],["shop","Shop details"]].map(function(x){return '<button class="chip" data-act="tab" data-v="'+x[0]+'" aria-pressed="'+(ui.tab===x[0])+'">'+esc(x[1])+'</button>'}).join("")+'</div>'+
+    '<div class="ctas" style="padding-top:14px;justify-content:space-between"><div class="tabs">'+(SRV?[["orders","Orders"]]:[]).concat([["products","Items & prices"],["pay","Payment QR"],["photos","All photos"],["text","Page text"],["shop","Shop details"]]).map(function(x){return '<button class="chip" data-act="tab" data-v="'+x[0]+'" aria-pressed="'+(ui.tab===x[0])+'">'+esc(x[1])+'</button>'}).join("")+'</div>'+
     (ui.tab==="products"?'<button class="btn small gold" data-act="newItem">+ Add item</button>':'')+'</div><div class="dbody">';
   if(ui.tab==="products"){
     var unset=d.products.filter(function(p){return p.checkPrice}).length;
@@ -1562,6 +1628,8 @@ function studioHtml(){
       '<div class="two"><div class="field"><label for="s-upi">UPI ID</label><input type="text" id="s-upi" data-s="upiId" value="'+esc(s.upiId)+'" placeholder="yourname@okaxis"></div><div class="field"><label for="s-payee">Name shown to customers</label><input type="text" id="s-payee" data-s="payee" value="'+esc(s.payee)+'"></div></div>';
   }else if(ui.tab==="text"){
     h+=pageTextHtml(s);
+  }else if(ui.tab==="orders"){
+    h+=ordersHtml();
   }else if(ui.tab==="photos"){
     h+=photosTabHtml(d);
   }else{
@@ -1577,7 +1645,7 @@ function studioHtml(){
       '<div class="field"><label for="s-ig">Instagram username</label><input type="text" id="s-ig" data-s="instagram" value="'+esc(s.instagram)+'"></div>';
   }
   var used=0;try{used=buildDoc(d).length}catch(e){}var pct=Math.min(100,Math.round(used/(15.5*1048576)*100));
-  h+='</div><div class="dfoot">'+(GH&&!artifactApi?'<div class="note">Publishing to GitHub: <b>'+esc(GH.repo)+'</b> · <button class="ownerlink" data-act="ghLogout">Log out</button></div>':'')+'<div style="display:grid;gap:6px"><div class="meter"><i style="width:'+pct+'%;'+(pct>85?'background:var(--bad)':'')+'"></i></div><span class="note">Photo storage '+pct+'% used'+(pct>85?'. Remove a few photos before adding more.':'')+'</span></div><div class="ctas" style="justify-content:space-between;align-items:center"><span class="note">'+(ui.dirty?'Unpublished changes. Customers see them after you publish.':'Everything is published.')+'</span><span class="ctas">'+
+  h+='</div><div class="dfoot">'+(SRV&&!artifactApi?'<div class="note">Logged in as the owner · <button class="ownerlink" data-act="ghLogout">Log out</button></div>':'')+'<div style="display:grid;gap:6px"><div class="meter"><i style="width:'+pct+'%;'+(pct>85?'background:var(--bad)':'')+'"></i></div><span class="note">Photo storage '+pct+'% used'+(pct>85?'. Remove a few photos before adding more.':'')+'</span></div><div class="ctas" style="justify-content:space-between;align-items:center"><span class="note">'+(ui.dirty?'Unpublished changes. Customers see them after you publish.':'Everything is published.')+'</span><span class="ctas">'+
     (ui.dirty?'<button class="btn small line" data-act="discard">Discard</button><button class="btn small line" data-act="preview">Preview shop</button>':'')+
     '<button class="btn small gold" data-act="publish" '+(ui.dirty&&!ui.saving?'':'disabled')+'>'+(ui.saving?'Publishing…':'Publish changes')+'</button></span></div>'+(ui.errors?'<div class="err" role="alert">'+esc(ui.errors)+'</div>':'')+'</div></aside>';
   return h;
@@ -1620,9 +1688,9 @@ function buildDoc(st){
 }
 function publish(){
   if(!draft||ui.saving)return;
-  if(!artifactApi&&GH){ui.saving=true;ui.errors="";renderLayer();
-    ghPublish(buildDoc(draft)).then(function(){ui.saving=false;state=JSON.parse(JSON.stringify(draft));draft=null;ui.dirty=false;ui.studio=false;renderPage();renderLayer();toast("Published to GitHub. The live site updates in about a minute.")})
-    .catch(function(e){ui.saving=false;ui.errors=e.status===401?"GitHub didn't accept the token any more. Log out, then log in again with a new token.":(e.status===403||e.status===404)?"This token can't write to "+GH.repo+". Check it has Contents: Read and write.":(e.status===409||e.status===422)?"GitHub had a newer change. Publish again.":"Couldn't publish to GitHub: "+(e.message||"network error");renderLayer()});return}
+  if(!artifactApi&&SRV){ui.saving=true;ui.errors="";renderLayer();
+    api("publish",{method:"POST",text:b64utf8(buildDoc(draft))}).then(function(){ui.saving=false;state=JSON.parse(JSON.stringify(draft));draft=null;ui.dirty=false;ui.studio=false;renderPage();renderLayer();toast("Published. The live site updates in about a minute.")})
+    .catch(function(e){ui.saving=false;ui.errors=e.status===401?"You were logged out. Close this, log in again, then publish.":e.code==="no_github"?"Publishing isn't set up yet: add GITHUB_TOKEN in Cloudflare.":e.code==="github"?"GitHub refused the update. Check the GITHUB_TOKEN in Cloudflare is still valid.":"Couldn't publish just now. Try again in a minute.";renderLayer()});return}
   if(!artifactApi)return;
   ui.saving=true;ui.errors="";renderLayer();
   try{sessionStorage.setItem("zanaah-studio","1");sessionStorage.setItem("zanaah-intro","1")}catch(e){}
@@ -1661,12 +1729,12 @@ document.addEventListener("click",function(ev){
     case "step1":ui.checkout=1;break;
     case "toPay":{var f=ui.form,e=[];if(!(f.name||"").trim())e.push("your name");if(String(f.phone||"").replace(/\D/g,"").length<10)e.push("a 10-digit phone number");if(!(f.addr||"").trim())e.push("your address");if(!/^\d{6}$/.test(String(f.pin||"").trim()))e.push("a 6-digit PIN code");
       if(e.length){ui.errors="Please add "+e.join(", ")+".";break}ui.errors="";ui.checkout=2;if(!ui.order){var d=new Date();ui.order="ZN"+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}break}
-    case "paid":ui.checkout=3;break;
+    case "paid":ui.checkout=3;postOrder();break;
     case "done":cart=[];saveCart();updateCount();ui.checkout=0;ui.order=null;toast("Thank you. We'll confirm your order soon.");break;
     case "copy":{var v=b.getAttribute("data-v");try{navigator.clipboard.writeText(v).then(function(){toast("Copied")},selectFallback)}catch(err){selectFallback()}lay=false;break}
     case "studio":if(!draft){draft=JSON.parse(JSON.stringify(state));ui.dirty=false}ui.studio=true;ui.bag=false;ui.checkout=0;ui.errors="";break;
     case "closeStudio":case "preview":ui.studio=false;ui.errors="";if(!ui.dirty)draft=null;page=true;break;
-    case "tab":ui.tab=b.getAttribute("data-v");break;
+    case "tab":ui.tab=b.getAttribute("data-v");if(ui.tab==="orders")loadOrders();break;
     case "discard":draft=null;ui.dirty=false;ui.studio=false;ui.errors="";page=true;toast("Changes discarded");break;
     case "publish":publish();return;
     case "newItem":ui.edit={id:uid(),name:"",collection:"",category:"",price:"",mrp:"",colors:"",desc:"",imgs:[],swatch:"#7d6a58",inStock:true};ui.errors="";break;
@@ -1689,8 +1757,11 @@ document.addEventListener("click",function(ev){
     case "dup":{var src2=findP(id);if(src2){var cp=JSON.parse(JSON.stringify(src2));cp.id=uid();cp.name=src2.name+" (copy)";draft.products.splice(draft.products.indexOf(src2)+1,0,cp);ui.dirty=true;toast("Copied. Edit the copy, then publish.")}break}
     case "ownerLogin":ui.ghLogin=true;ui.errors="";break;
     case "closeGh":ui.ghLogin=false;ui.errors="";break;
-    case "ghSave":ghSave();return;
-    case "ghLogout":ghLogout();return;
+    case "ghSave":srvLogin();return;
+    case "ghLogout":srvLogout();return;
+    case "ordRefresh":loadOrders();break;
+    case "ordF":ui.ordF=b.getAttribute("data-v");break;
+    case "tgLink":tgLink();lay=false;break;
     case "touchPick":touchPick(id);lay=false;break;
     default:return;
   }
@@ -1708,7 +1779,10 @@ document.addEventListener("input",function(ev){
   if((k=t.getAttribute("data-price"))&&draft){var p=findP(k);if(p){p.price=Math.max(0,Math.round(Number(t.value)||0));delete p.checkPrice;markDirty()}}
 });
 function markDirty(){if(!ui.dirty){ui.dirty=true;var n=layer.querySelector(".dfoot .note");if(n)n.textContent="Unpublished changes. Customers see them after you publish.";var pb=layer.querySelector('[data-act="publish"]');if(pb)pb.disabled=false}}
+document.addEventListener("submit",function(ev){if(ev.target&&ev.target.id==="li-form"){ev.preventDefault();srvLogin()}});
 document.addEventListener("change",function(ev){
+  if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("data-ost")){var sel=ev.target,key=sel.getAttribute("data-ost"),val=sel.value;
+    api("orders",{method:"PATCH",json:{key:key,status:val}}).then(function(){(ui.orders||[]).forEach(function(o){if(o.key===key)o.status=val});toast("Order updated");renderLayer()}).catch(function(){toast("Couldn't update. Try again.");loadOrders()});return}
   var t=ev.target,k;
   if(t.id==="sort"){ui.sort=t.value;renderGrid();return}
   if(t.getAttribute("data-price")){renderLayer();return}
@@ -1732,7 +1806,7 @@ if(window.claude&&window.claude.use){
       if(reopen&&a){draft=JSON.parse(JSON.stringify(state));ui.dirty=false;ui.studio=true;renderLayer()}});
   }).catch(function(){});
 }
-ghInit();setupBuddy();if(location.hash==="#owner"&&!canEdit){ui.ghLogin=true;renderLayer()}
+srvInit();setupBuddy();if(location.hash==="#owner"&&!canEdit){ui.ghLogin=true;renderLayer()}
 })();
 </script>
 </body></html>
