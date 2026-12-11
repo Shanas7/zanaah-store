@@ -649,6 +649,7 @@ footer .mark{align-items:flex-start}footer .mark b{color:#fff}footer .mark i{col
 .oaddr{font-size:13px;color:var(--muted);line-height:1.5}
 .oact{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.oact select{flex:1;min-width:180px;min-height:44px}.oact .btn{min-height:44px}
 #li-form .btn{width:100%;min-height:50px}
+#li-form .limode{display:flex;gap:8px;flex-wrap:wrap}#li-form .limode .chip{flex:1 1 auto;min-height:44px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv.pre{opacity:1;transform:none}
@@ -1394,24 +1395,49 @@ function srvInit(){try{localStorage.removeItem("zanaah-gh")}catch(e){}if(!onWeb(
 function loginHtml(){
   return '<div class="shade" data-act="closeGh"></div><aside class="drawer" role="dialog" aria-label="Owner login"><div class="dhead"><h2>Owner login</h2><button class="x" data-act="closeGh" aria-label="Close">×</button></div>'+
   '<form id="li-form" class="dbody" autocomplete="on"><p class="note" style="margin:0">Log in to manage products, photos and orders.</p>'+
-  '<div class="field"><label for="li-user">Username</label><input type="text" id="li-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(ui.liUser||"")+'"></div>'+
-  '<div class="field"><label for="li-pass">Password</label><input type="password" id="li-pass" name="password" autocomplete="current-password"></div>'+
+  '<div class="tabs limode" role="group" aria-label="How to log in"><button type="button" class="chip" data-act="liMode" data-v="pass" aria-pressed="'+(ui.liMode!=="email")+'">Password</button><button type="button" class="chip" data-act="liMode" data-v="email" aria-pressed="'+(ui.liMode==="email")+'">Email me a code</button></div>'+
+  (ui.liMode==="email"?
+   '<div class="field"><label for="li-email">Your email</label><input type="email" id="li-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" value="'+esc(ui.liEmail||"")+'"'+(ui.liSent?' readonly':'')+'></div>'+
+   (ui.liSent?'<p class="note" style="margin:0">If that is the owner email, a 6-digit code is on its way. It works for 10 minutes. Check spam if you don&rsquo;t see it.</p>'+
+    '<div class="field"><label for="li-code">Code from the email</label><input type="text" id="li-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"></div>':'')
+  :
+   '<div class="field"><label for="li-user">Username</label><input type="text" id="li-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(ui.liUser||"")+'"></div>'+
+   '<div class="field"><label for="li-pass">Password</label><input type="password" id="li-pass" name="password" autocomplete="current-password"></div>')+
   (ui.errors?'<div class="err" role="alert">'+esc(ui.errors)+'</div>':'')+
-  '<button class="btn gold" type="submit"'+(ui.ghBusy?' disabled':'')+'>'+(ui.ghBusy?'Checking…':'Log in')+'</button>'+
-  '<p class="note" style="margin:0">Your browser can save the password for next time. You stay logged in on this device for 30 days.</p></form></aside>'}
-function srvLogin(){var u=(document.getElementById("li-user")||{}).value||"",p=(document.getElementById("li-pass")||{}).value||"";ui.liUser=u;
+  '<button class="btn gold" type="submit"'+(ui.ghBusy?' disabled':'')+'>'+(ui.ghBusy?'Checking…':ui.liMode==="email"&&!ui.liSent?'Email me a code':'Log in')+'</button>'+
+  (ui.liMode==="email"&&ui.liSent?'<button type="button" class="btn line" data-act="liResend">Send a new code</button>':'')+
+  '<p class="note" style="margin:0">'+(ui.liMode==="email"?'The code goes to the owner email saved in Cloudflare. ':'Your browser can save the password for next time. ')+'You stay logged in on this device for 30 days.</p></form></aside>'}
+function srvLogin(){if(ui.liMode==="email")return emailLogin();var u=(document.getElementById("li-user")||{}).value||"",p=(document.getElementById("li-pass")||{}).value||"";ui.liUser=u;
   if(!u.trim()||!p){ui.errors="Enter your username and password.";renderLayer();return}
   ui.ghBusy=true;ui.errors="";renderLayer();
-  api("login",{method:"POST",json:{username:u.trim(),password:p}}).then(function(){return api("me")}).then(function(j){
-    SRV=true;ui.tg=!!j.tg;ui.srv=j;ui.ghBusy=false;ui.ghLogin=false;enableOwner();draft=JSON.parse(JSON.stringify(state));ui.dirty=false;ui.studio=true;ui.tab="orders";loadOrders();renderPage();renderLayer();toast("Welcome back. You're logged in.")})
+  api("login",{method:"POST",json:{username:u.trim(),password:p}}).then(function(){return api("me")}).then(loggedIn)
   .catch(function(e){ui.ghBusy=false;ui.errors=e.code==="wrong"?"That username or password is wrong.":e.code==="locked"?"Too many wrong tries. Wait 15 minutes, then try again.":(e.code==="not_setup"||e.status===404||e.status===405)?"Owner login isn't switched on for this website yet. Add ADMIN_USER and ADMIN_PASSWORD in Cloudflare.":"Couldn't log in. Check your connection and try again.";renderLayer()})}
+function loggedIn(j){
+    SRV=true;ui.tg=!!j.tg;ui.srv=j;ui.ghBusy=false;ui.ghLogin=false;enableOwner();draft=JSON.parse(JSON.stringify(state));ui.dirty=false;ui.studio=true;ui.tab="orders";ui.liSent=false;loadOrders();renderPage();renderLayer();toast("Welcome back. You're logged in.")}
+function emailLogin(){var e=((document.getElementById("li-email")||{}).value||"").trim(),c=((document.getElementById("li-code")||{}).value||"").replace(/\D/g,"");ui.liEmail=e;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ui.errors="Enter your email address.";renderLayer();return}
+  if(ui.liSent&&c.length!==6){ui.errors="Enter the 6-digit code from the email.";renderLayer();return}
+  ui.ghBusy=true;ui.errors="";renderLayer();
+  if(!ui.liSent){api("login-code",{method:"POST",json:{email:e}}).then(function(){ui.ghBusy=false;ui.liSent=true;renderLayer();var k=document.getElementById("li-code");if(k)k.focus()})
+    .catch(function(x){ui.ghBusy=false;ui.errors=x.code==="slow_down"?"Too many codes asked for. Wait an hour, or log in with your password.":x.code==="email"?"Couldn't send the email just now. Try again, or log in with your password.":(x.code==="not_setup"||x.status===404||x.status===405)?"Email login isn't switched on yet. Add OWNER_EMAIL and RESEND_API_KEY in Cloudflare.":"Couldn't send a code. Check your connection and try again.";renderLayer()});return}
+  api("login-code",{method:"POST",json:{email:e,code:c}}).then(function(){return api("me")}).then(loggedIn)
+  .catch(function(x){ui.ghBusy=false;ui.errors=x.code==="wrong"?"That code is wrong. Use the code in the newest email.":x.code==="expired"?"That code has expired or was used. Tap Send a new code.":x.code==="locked"?"Too many wrong tries. Wait 15 minutes, then try again.":"Couldn't log in. Check your connection and try again.";renderLayer()})}
 function srvLogout(){api("logout",{method:"POST"}).catch(function(){}).then(function(){SRV=false;if(!artifactApi)canEdit=false;draft=null;ui.studio=false;ui.dirty=false;ui.errors="";ui.orders=null;renderPage();renderLayer();toast("Logged out on this device.")})}
 function loadOrders(){ui.orders=null;ui.ordErr="";api("orders").then(function(j){ui.orders=j.orders||[];if(ui.studio&&ui.tab==="orders")renderLayer()})
   .catch(function(e){ui.orders=[];ui.ordErr=e.code==="no_kv"?"Order storage isn't connected yet: add the ORDERS binding in Cloudflare.":e.status===401?"You were logged out. Close this and log in again.":"Couldn't load orders. Check your connection and tap Refresh.";if(ui.studio)renderLayer()})}
 var OST=[["new","New: check payment"],["paid","Payment received"],["shipped","Shipped"],["done","Delivered"],["cancelled","Cancelled"]];
 function waLink(phone){var d=String(phone||"").replace(/\D/g,"");if(d.length===10)d="91"+d;return d.length>=11?"https://wa.me/"+d:""}
+/* a WhatsApp message to the customer, ready to send, that matches the order's status */
+function waMsg(x){var c=x.customer||{},wl=waLink(c.phone);if(!wl)return null;var first=String(c.name||"").trim().split(/\s+/)[0]||"there",its=x.items||[],
+  items=its.map(function(it){return "• "+it.qty+" × "+it.name+(it.color?" ("+it.color+")":"")}).join("\n"),st=x.status,m,l;
+  if(st==="paid"){m="Hi "+first+", we've received your payment for ZANAAH order "+x.id+" ("+money(x.total)+"). Thank you! We're packing it now.";l="Send payment received"}
+  else if(st==="shipped"){m="Hi "+first+", good news: your ZANAAH order "+x.id+" has been shipped! 📦\n"+items;l="Send shipped message"}
+  else if(st==="done"){m="Hi "+first+", we hope you love your ZANAAH hijab"+(its.length>1?"s":"")+"! Thank you for order "+x.id+". 🤍";l="Send thank-you"}
+  else if(st==="cancelled")return{href:wl,label:"WhatsApp"};
+  else{m="Hi "+first+", thank you for shopping with ZANAAH! 🤍\nYour order "+x.id+" is confirmed:\n"+items+"\nTotal "+money(x.total)+"\nWe'll let you know as soon as it ships.";l="Send confirmation"}
+  return{href:wl+"?text="+encodeURIComponent(m),label:l}}
 function ordersHtml(){var o=ui.orders,s=ui.srv||{};
-  var h='<div class="ohead"><p class="note" style="margin:0">Every order placed on your website, newest first. Orders are saved when the customer taps “I&rsquo;ve paid”.</p><button class="btn small line" data-act="ordRefresh">Refresh</button></div>';
+  var h='<div class="ohead"><p class="note" style="margin:0">Every order placed on your website, newest first. Orders are saved when the customer taps “I&rsquo;ve paid”.'+(s.email?' A copy of each order is also emailed to you.':'')+' Use the WhatsApp button on an order to message the customer.</p><button class="btn small line" data-act="ordRefresh">Refresh</button></div>';
   if(s.kv===false)h+='<div class="banner" style="display:block"><b>Order history isn&rsquo;t connected yet.</b> In Cloudflare, add a KV binding named ORDERS to this project.</div>';
   else if(ui.tg)h+='<div class="banner"><span>Telegram alerts are on: you get a message for every order.</span><button class="btn small line" data-act="tgLink">Send a test</button></div>';
   else h+='<div class="banner" style="display:block"><b>Get a Telegram message for every new order</b><p class="note" style="margin:6px 0 10px">'+(s.bot===false?'First add your bot token (TELEGRAM_BOT_TOKEN) in Cloudflare. Then ':'')+'Open your Zanaah bot in Telegram, press <b>Start</b>, then tap the button below.</p><button class="btn small gold" data-act="tgLink">Connect Telegram</button></div>';
@@ -1420,14 +1446,14 @@ function ordersHtml(){var o=ui.orders,s=ui.srv||{};
   if(!o.length)return h+(ui.ordErr?'':'<div class="empty">No orders yet. New orders show up here.</div>');
   var cnt={};o.forEach(function(x){cnt[x.status]=(cnt[x.status]||0)+1});var f=ui.ordF||"all";
   h+='<div class="tabs ofilter">'+[["all","All ("+o.length+")"]].concat(OST.filter(function(st){return cnt[st[0]]}).map(function(st){return[st[0],st[1].split(":")[0]+" ("+cnt[st[0]]+")"]})).map(function(x){return '<button class="chip" data-act="ordF" data-v="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+esc(x[1])+'</button>'}).join("")+'</div>';
-  h+='<div class="olist">'+o.filter(function(x){return f==="all"||x.status===f}).map(function(x){var c=x.customer||{},wl=waLink(c.phone),d=new Date(x.at);
+  h+='<div class="olist">'+o.filter(function(x){return f==="all"||x.status===f}).map(function(x){var c=x.customer||{},wm=waMsg(x),d=new Date(x.at);
     return '<div class="ocard st-'+esc(x.status)+'"><div class="otop"><b>'+esc(x.id)+'</b><span>'+esc(d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}))+'</span></div>'+
       '<div class="oname">'+esc(c.name)+'</div><div class="ophone"><a href="tel:'+esc(String(c.phone||"").replace(/[^\d+]/g,""))+'">'+esc(c.phone)+'</a></div>'+
       '<ul class="oitems">'+(x.items||[]).map(function(it){return '<li><span>'+esc(it.qty+" × "+it.name+(it.color?" ("+it.color+")":""))+'</span><b>'+money(it.price*it.qty)+'</b></li>'}).join("")+'</ul>'+
       '<div class="ototal"><span>Total'+(x.del?' (incl. '+money(x.del)+' delivery)':'')+'</span><b>'+money(x.total)+'</b></div>'+
       '<div class="oaddr">'+esc([c.addr,c.city,c.pin].filter(Boolean).join(", "))+(c.note?'<br><i>Note: '+esc(c.note)+'</i>':'')+'</div>'+
       '<div class="oact"><select data-ost="'+esc(x.key)+'" aria-label="Status of order '+esc(x.id)+'">'+OST.map(function(st){return '<option value="'+st[0]+'"'+(x.status===st[0]?' selected':'')+'>'+esc(st[1])+'</option>'}).join("")+'</select>'+
-      (wl?'<a class="btn small line" href="'+esc(wl)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div></div>'}).join("")+'</div>';
+      (wm?'<a class="btn small line" href="'+esc(wm.href)+'" target="_blank" rel="noopener" title="Opens WhatsApp with a ready message to '+esc(c.name)+'">'+esc(wm.label)+'</a>':'')+'</div></div>'}).join("")+'</div>';
   return h}
 function tgLink(){toast("Connecting Telegram…");api("telegram",{method:"POST"}).then(function(j){ui.tg=true;toast(j.test?"Done. Check Telegram for a test message.":"Telegram connected.");renderLayer()})
   .catch(function(e){toast(e.code==="no_bot"?"Add TELEGRAM_BOT_TOKEN in Cloudflare first.":e.code==="no_chat"?"Open your bot in Telegram, press Start, then try again.":e.code==="no_kv"?"Connect the ORDERS storage in Cloudflare first.":"Couldn't reach Telegram. Try again.")})}
@@ -1614,7 +1640,7 @@ function checkoutHtml(){
       '<span class="note">Scan with GPay, PhonePe, Paytm or any UPI app. Pay exactly '+money(t.total)+' and take a screenshot.</span></div>';
   }else{
     var msg=orderMsg(),w=waNum();
-    h+='<p style="margin:0">Last step: send this order to us'+(w?' on WhatsApp':' on Instagram')+' with your payment screenshot. We confirm every order personally.</p><pre class="msg" id="omsg">'+esc(msg)+'</pre>';
+    h+='<p style="margin:0"><b>Thank you, your order is placed.</b> Last step: send it to us'+(w?' on WhatsApp':' on Instagram')+' with your payment screenshot, so you have a copy in your chat too. We confirm every order personally.</p><pre class="msg" id="omsg">'+esc(msg)+'</pre>';
     if(w)h+='<a class="btn gold" href="https://wa.me/'+esc(w)+'?text='+esc(encodeURIComponent(msg))+'" target="_blank" rel="noopener">Send order on WhatsApp</a>';
     h+='<button class="btn line" data-act="copy" data-v="'+esc(msg)+'">Copy order message</button>';
     if(s.instagram)h+='<a class="btn line" href="https://ig.me/m/'+esc(encodeURIComponent(s.instagram))+'" target="_blank" rel="noopener">Open Instagram DM</a>';
@@ -1783,6 +1809,8 @@ document.addEventListener("click",function(ev){
     case "down":{var ps2=draft.products,i2=ps2.indexOf(findP(id));if(i2>=0&&i2<ps2.length-1){var t2=ps2[i2+1];ps2[i2+1]=ps2[i2];ps2[i2]=t2;ui.dirty=true}break}
     case "dup":{var src2=findP(id);if(src2){var cp=JSON.parse(JSON.stringify(src2));cp.id=uid();cp.name=src2.name+" (copy)";draft.products.splice(draft.products.indexOf(src2)+1,0,cp);ui.dirty=true;toast("Copied. Edit the copy, then publish.")}break}
     case "ownerLogin":ui.ghLogin=true;ui.errors="";break;
+    case "liMode":ui.liMode=b.getAttribute("data-v");ui.liSent=false;ui.errors="";break;
+    case "liResend":ui.liSent=false;emailLogin();return;
     case "closeGh":ui.ghLogin=false;ui.errors="";break;
     case "ghSave":srvLogin();return;
     case "ghLogout":srvLogout();return;
