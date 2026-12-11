@@ -38,6 +38,20 @@ Optional: `SESSION_SECRET` (any long random text). Changing it, or the password,
 
 Customers aren't emailed: checkout ends with “Send order on WhatsApp”, which gives them a copy in their chat, and each order in **Orders** (and in every Telegram or email alert) has a button that opens WhatsApp to the customer with a ready message: confirmation, payment received, shipped or thank-you, depending on the order's status. To email customers too, buy a web address, verify it in Resend and set `EMAIL_FROM`.
 
+## 3c. Customers: order tracking and “Continue with Google” (free)
+
+**Order tracking** works as soon as the `ORDERS` storage from step 1 exists. Customers tap the person icon at the top (or **My orders & tracking** in the footer), enter their order ID and phone number, and see the status you set in **Orders**: received, payment received, shipped or delivered.
+
+**Continue with Google** lets customers see all their orders in one place and fills in their address next time. To switch it on:
+
+1. Go to **console.cloud.google.com** and sign in. Create a project called `Zanaah`.
+2. Open **Google Auth Platform** (or **APIs & Services → OAuth consent screen**) → **Get started**. App name `Zanaah`, your support email, audience **External**, your contact email → **Create**.
+3. Under **Audience**, press **Publish app** so every customer can sign in, not only test users. (Only name and email are asked for, so Google doesn't need to review it.)
+4. Under **Clients → Create client**: type **Web application**, and under **Authorized JavaScript origins** add `https://zanaahbysana.pages.dev` (and your own web address too, if you get one). **Create**, then copy the **Client ID** (it ends in `.apps.googleusercontent.com`).
+5. In Cloudflare, add a variable `GOOGLE_CLIENT_ID` with that Client ID. It isn't secret, so plain text is fine.
+
+Until then, My orders simply shows order tracking without the Google button.
+
 ## 4. Apply
 
 **Workers & Pages → zanaahbysana → Deployments** → on the latest deployment, **⋯ → Retry deployment**, so the new settings take effect.

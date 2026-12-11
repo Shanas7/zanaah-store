@@ -1,4 +1,4 @@
-import { json, telegram, inr, emailOwner, customerWhatsApp, escHtml } from "../../lib/util.js";
+import { json, telegram, inr, emailOwner, customerWhatsApp, escHtml, readCustSession } from "../../lib/util.js";
 
 const clip = (v, n) => String(v == null ? "" : v).slice(0, n);
 
@@ -31,10 +31,20 @@ export async function onRequestPost({ request, env }) {
   const now = Date.now();
   const sub = items.reduce((s, it) => s + it.price * it.qty, 0);
   const del = Math.max(0, Math.round(Number(b.del) || 0));
+  const signedIn = await readCustSession(request, env);
+  if (signedIn) customer.email = clip(signedIn.email, 120);
   const order = { id, at: now, status: "new", customer, items, sub, del, total: sub + del };
-  const key = `o:${String(9e15 - now).padStart(16, "0")}:${id}`;
+  if (signedIn) order.cust = signedIn.sub;
+  const stamp = String(9e15 - now).padStart(16, "0");
+  const key = `o:${stamp}:${id}`;
   await kv.put(key, JSON.stringify(order));
   await kv.put(`id:${id}`, key, { expirationTtl: 60 * 60 * 24 * 30 });
+  await kv.put(`oid:${id}`, key); // lets the customer track this order later
+  if (signedIn) {
+    await kv.put(`cu:${signedIn.sub}:${stamp}`, key); // the customer's own order list
+    const { name, phone, addr, city, pin } = customer;
+    await kv.put(`ca:${signedIn.sub}`, JSON.stringify({ name, phone, addr, city, pin })); // fills checkout next time
+  }
   await kv.put(rlKey, String(hits + 1), { expirationTtl: 3600 });
 
   const wa = customerWhatsApp(order);
@@ -42,7 +52,7 @@ export async function onRequestPost({ request, env }) {
   const itemLines = items.map((it) => `${it.qty} × ${it.name}${it.color ? ` (${it.color})` : ""} — ${inr(it.price * it.qty)}`);
   const lines = [
     `🛍️ New order ${id}`,
-    `${customer.name} · ${customer.phone}`,
+    `${customer.name} · ${customer.phone}${customer.email ? ` · ${customer.email}` : ""}`,
     "",
     ...itemLines,
     "",

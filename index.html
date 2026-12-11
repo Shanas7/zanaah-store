@@ -650,7 +650,14 @@ footer .mark{align-items:flex-start}footer .mark b{color:#fff}footer .mark i{col
 .oaddr{font-size:13px;color:var(--muted);line-height:1.5}
 .oact{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.oact select{flex:1;min-width:180px;min-height:44px}.oact .btn{min-height:44px}
 #li-form .btn{width:100%;min-height:50px}
-#li-form .limode{display:flex;gap:8px;flex-wrap:wrap}#li-form .limode .chip{flex:1 1 auto;min-height:44px}
+#li-form .limode{display:flex;gap:8px;flex-wrap:wrap}
+.flink{display:block;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;opacity:.85}.flink:hover{opacity:1;text-decoration:underline}
+.ico .n.dot{min-width:9px;width:9px;height:9px;padding:0;font-size:0;background:#3c8f5a}
+.who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}.who img{width:40px;height:40px;border-radius:50%;object-fit:cover}.who div{flex:1;display:grid;min-width:0}.who span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.gbox{padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.4)}#gbtn{min-height:44px}
+.trk{display:grid;gap:10px;margin-top:6px;padding-top:16px;border-top:1px solid var(--line)}.trk h3{margin:0;font-family:var(--serif,inherit);font-weight:500;font-size:22px}.trk .btn{width:100%;min-height:48px}
+.osteps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0 0;padding:0}.osteps li{display:grid;gap:6px;font-size:11px;line-height:1.25;color:var(--muted)}.osteps i{height:4px;border-radius:4px;background:var(--line)}
+.osteps li.done i,.osteps li.now i{background:var(--burg)}.osteps li.now{color:var(--ivory);font-weight:600}.ost.cancel{margin:10px 0 0;color:#9b2c2c}.ocard.cust{margin-top:12px}#li-form .limode .chip{flex:1 1 auto;min-height:44px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .rv.pre{opacity:1;transform:none}
@@ -737,6 +744,7 @@ var SV={
   heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3C19.5 15.4 12 20 12 20z"/></svg>',
   bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
   home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v10h12V10"/></svg>',
+  user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4.1-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg>',
   grid:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg>'
 };
 var wish=[];try{wish=JSON.parse(localStorage.getItem("zanaah-wish")||"[]")||[]}catch(e){wish=[]}
@@ -762,6 +770,7 @@ function renderPage(){
     '<div class="tools">'+(canEdit?'<button class="ownerbtn" data-act="studio">Manage store</button>':'')+
     '<button class="ico hide-m" data-act="search" aria-label="Search">'+SV.search+'</button>'+
     '<button class="ico hide-m" id="wishbtn" data-act="wishOpen" aria-label="Wishlist">'+SV.heart+'<span class="n" id="wishn" data-z="'+(wish.length?0:1)+'">'+wish.length+'</span></button>'+
+    (onWeb()?'<button class="ico" id="acctbtn" data-act="acct" aria-label="My orders">'+SV.user+(ui.cust?'<span class="n dot" data-z="0"></span>':'')+'</button>':'')+
     '<button class="ico" id="bagbtn" data-act="bag" aria-label="Open bag">'+SV.bag+'<span class="n" id="bagn" data-z="'+(t.count?0:1)+'">'+t.count+'</span></button></div></div></header>';
   if(draft&&ui.dirty&&!ui.studio)h+='<div class="wrap" style="padding-block:12px"><div class="banner"><span>You are previewing unpublished changes. Customers still see the last published version.</span><span class="ctas"><button class="btn small line" data-act="discard">Discard</button><button class="btn small gold" data-act="publish">Publish changes</button></span></div></div>';
   h+='<main id="top">';
@@ -795,7 +804,7 @@ function renderPage(){
   if(ig&&igImgs.length)h+='<section class="ig"><div class="wrap"><div class="sh rv"><div><span class="lbl">On Instagram</span><h2>@'+esc(s.instagram)+'</h2></div><a class="btn line" href="'+esc(ig)+'" target="_blank" rel="noopener">Follow us</a></div><div class="igrow rv">'+igImgs.map(function(p){return '<a href="'+esc(ig)+'" target="_blank" rel="noopener" aria-label="'+esc(p.name)+' on Instagram">'+img(imgsOf(p)[0],p.name)+'</a>'}).join("")+'</div></div></section>';
   h+='</main>';
   h+='<footer><div class="wrap"><div><a class="mark" href="#top"><b>'+esc(name)+'</b><i>'+esc(s.byline||"")+'</i></a><p style="max-width:36ch;margin-top:16px">'+esc(s.tagline||"")+'. Soft, comfortable and easy to style. Ships across India.</p></div>'+
-    '<div><h4>Shop</h4><a href="#shop">All hijabs</a><a href="#houses">MOJA jersey</a><a href="#houses">ZERA shimmer &amp; satin</a><a href="#how">How to order</a></div>'+
+    '<div><h4>Shop</h4><a href="#shop">All hijabs</a><a href="#houses">MOJA jersey</a><a href="#houses">ZERA shimmer &amp; satin</a><a href="#how">How to order</a>'+(onWeb()?'<button class="flink" data-act="acct">My orders &amp; tracking</button>':'')+'</div>'+
     '<div><h4>Contact</h4>'+(wa?'<a href="'+esc(wa)+'" target="_blank" rel="noopener">WhatsApp '+esc(waPretty())+'</a>':'')+(ig?'<a href="'+esc(ig)+'" target="_blank" rel="noopener">Instagram @'+esc(s.instagram)+'</a>':'')+'<a href="#how">Payments by UPI</a></div>'+
     '<div class="fine"><span>© '+new Date().getFullYear()+' '+esc(s.payee||"Zanaah Clothing")+'</span><span>Made with care in India'+(canEdit||(window.claude&&window.claude.use)?'':'<span class="ownerlink-wrap"> · <button class="ownerlink" data-act="ownerLogin">Owner login</button></span>')+'</span></div></div></footer>';
   h+='<nav class="bnav" aria-label="Quick links"><a href="#top">'+SV.home+'Home</a><a href="#shop">'+SV.grid+'Shop</a><button data-act="search">'+SV.search+'Search</button><button data-act="wishOpen">'+SV.heart+'Saved<span class="n" id="wishn2" data-z="'+(wish.length?0:1)+'">'+wish.length+'</span></button><button data-act="bag">'+SV.bag+'Bag<span class="n" id="bagn2" data-z="'+(t.count?0:1)+'">'+t.count+'</span></button></nav>';
@@ -1391,8 +1400,42 @@ function api(path,o){o=o||{};var h={};if(o.json!==undefined)h["content-type"]="a
   return fetch("/api/"+path,{method:o.method||"GET",headers:h,body:o.json!==undefined?JSON.stringify(o.json):o.text,credentials:"same-origin",cache:"no-store"})
   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||("HTTP "+r.status));e.status=r.status;e.code=j.error;throw e}return j})})}
 function onWeb(){return !(window.claude&&window.claude.use)&&/^https?:$/.test(location.protocol)}
-function srvInit(){try{localStorage.removeItem("zanaah-gh")}catch(e){}if(!onWeb())return;
+function srvInit(){try{localStorage.removeItem("zanaah-gh")}catch(e){}if(!onWeb())return;custLoad();
   api("me").then(function(j){if(j.owner){SRV=true;ui.tg=!!j.tg;ui.srv=j;ui.ghLogin=false;enableOwner();if(location.hash==="#owner"&&!ui.studio){draft=JSON.parse(JSON.stringify(state));ui.dirty=false;ui.studio=true;ui.tab="orders";loadOrders();renderPage();renderLayer()}}}).catch(function(){})}
+/* ---------- customers: My orders, order tracking, Continue with Google ---------- */
+var OSTEP=[["new","Order received"],["paid","Payment received"],["shipped","Shipped"],["done","Delivered"]],gsi={loading:false,init:false};
+function custLoad(){return api("customer").then(function(j){ui.gid=j.googleClientId||"";ui.cust=j.customer||null;ui.custOrders=j.orders||[];ui.custSaved=j.saved||null;
+  if(ui.cust){var f=ui.form||(ui.form={}),sv=ui.custSaved||{};["name","phone","addr","city","pin"].forEach(function(k){if(!String(f[k]||"").trim()&&sv[k])f[k]=sv[k]});if(!String(f.name||"").trim()&&ui.cust.name)f.name=ui.cust.name}
+  var b=document.getElementById("acctbtn");if(b)b.innerHTML=SV.user+(ui.cust?'<span class="n dot" data-z="0"></span>':'');if(ui.acct)renderLayer()}).catch(function(){ui.custOff=true})}
+function ordStatusHtml(o){if(o.status==="cancelled")return '<p class="ost cancel">This order was cancelled. Message us on WhatsApp if you have questions.</p>';
+  var k=Math.max(0,OSTEP.map(function(x){return x[0]}).indexOf(o.status));
+  return '<ol class="osteps" aria-label="Order status: '+esc(OSTEP[k][1])+'">'+OSTEP.map(function(x,i){return '<li class="'+(i<k?'done':i===k?'now':'')+'"'+(i===k?' aria-current="step"':'')+'><i></i><span>'+esc(x[1])+'</span></li>'}).join("")+'</ol>'+
+   '<p class="note" style="margin:6px 0 0">'+esc(["We’re checking your UPI payment. We’ll message you on WhatsApp once it’s confirmed.","Payment received, thank you! We’re packing your order.","Your order is on its way.","Delivered. We hope you love it!"][k])+'</p>'}
+function custOrderHtml(o){var d=new Date(o.at);
+  return '<div class="ocard cust"><div class="otop"><b>'+esc(o.id)+'</b><span>'+esc(d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}))+'</span></div>'+ordStatusHtml(o)+
+   '<ul class="oitems">'+(o.items||[]).map(function(it){return '<li><span>'+esc(it.qty+" × "+it.name+(it.color?" ("+it.color+")":""))+'</span><b>'+money(it.price*it.qty)+'</b></li>'}).join("")+'</ul>'+
+   '<div class="ototal"><span>Total'+(o.del?' (incl. '+money(o.del)+' delivery)':'')+'</span><b>'+money(o.total)+'</b></div></div>'}
+function acctHtml(){var c=ui.cust,h='<div class="shade" data-act="closeAcct"></div><aside class="drawer" role="dialog" aria-label="My orders"><div class="dhead"><h2>My orders</h2><button class="x" data-act="closeAcct" aria-label="Close">×</button></div><div class="dbody">';
+  if(c){h+='<div class="who">'+(c.picture?'<img src="'+esc(c.picture)+'" alt="" referrerpolicy="no-referrer">':'')+'<div><b>'+esc(c.name||"Signed in")+'</b><span>'+esc(c.email)+'</span></div><button class="btn small line" data-act="custOut">Sign out</button></div>';
+    var os=ui.custOrders||[];h+=os.length?os.map(custOrderHtml).join(""):'<div class="empty">No orders on this account yet. Orders you place while signed in show up here, and your address is filled in for you next time.</div>'}
+  else if(ui.gid){h+='<div class="gbox"><p style="margin:0"><b>Sign in to see all your orders</b></p><p class="note" style="margin:4px 0 12px">Your address is filled in for you next time. We only see your name and email.</p><div id="gbtn" aria-label="Continue with Google"></div></div>'}
+  h+='<form id="trk-form" class="trk" autocomplete="on"><h3>Track an order</h3><p class="note" style="margin:0 0 4px">Use the order ID from your order message and the phone number you ordered with.</p>'+
+   '<div class="two"><div class="field"><label for="trk-id">Order ID</label><input type="text" id="trk-id" autocapitalize="characters" spellcheck="false" placeholder="ZN251211-AB12" value="'+esc(ui.trkId||ui.order||"")+'"></div>'+
+   '<div class="field"><label for="trk-ph">Phone</label><input type="tel" id="trk-ph" autocomplete="tel" value="'+esc(ui.trkPh||(ui.form&&ui.form.phone)||"")+'"></div></div>'+
+   (ui.trkErr?'<div class="err" role="alert">'+esc(ui.trkErr)+'</div>':'')+'<button class="btn gold" type="submit"'+(ui.trkBusy?' disabled':'')+'>'+(ui.trkBusy?'Checking…':'Track order')+'</button></form>'+
+   (ui.trk?custOrderHtml(ui.trk):'');
+  return h+'</div></aside>'}
+function custTrack(){var id=((document.getElementById("trk-id")||{}).value||"").trim().toUpperCase(),ph=((document.getElementById("trk-ph")||{}).value||"").trim();ui.trkId=id;ui.trkPh=ph;ui.trk=null;
+  if(!id||ph.replace(/\D/g,"").length<10){ui.trkErr="Enter your order ID and the 10-digit phone number you ordered with.";renderLayer();return}
+  ui.trkBusy=true;ui.trkErr="";renderLayer();
+  api("track",{method:"POST",json:{id:id,phone:ph}}).then(function(j){ui.trkBusy=false;ui.trk=j.order;renderLayer()})
+  .catch(function(e){ui.trkBusy=false;ui.trkErr=e.code==="not_found"?"We couldn't find that order. Check the order ID and use the phone number you ordered with.":e.code==="slow_down"?"Too many tries. Please wait a while and try again.":e.code==="not_setup"||e.status===404||e.status===405?"Order tracking isn't switched on yet. Message us on WhatsApp for your order status.":"Couldn't check just now. Check your connection and try again.";renderLayer()})}
+function mountGoogle(){var el=document.getElementById("gbtn");if(!el||el.childNodes.length||!ui.gid)return;
+  if(!(window.google&&google.accounts&&google.accounts.id)){if(!gsi.loading){gsi.loading=true;var s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=function(){mountGoogle()};s.onerror=function(){gsi.loading=false};document.head.appendChild(s)}return}
+  if(!gsi.init){google.accounts.id.initialize({client_id:ui.gid,callback:onGoogle,ux_mode:"popup",context:"signin"});gsi.init=true}
+  google.accounts.id.renderButton(el,{theme:"outline",size:"large",shape:"pill",text:"continue_with",logo_alignment:"left",width:Math.max(220,Math.min(360,el.clientWidth||300))})}
+function onGoogle(r){api("customer",{method:"POST",json:{credential:r&&r.credential}}).then(custLoad).then(function(){toast(ui.cust?"Signed in as "+(ui.cust.name||ui.cust.email):"Signed in")})
+  .catch(function(e){toast(e.code==="not_setup"?"Google sign-in isn't switched on yet.":"Couldn't sign in with Google. Please try again.")})}
 function loginHtml(){
   return '<div class="shade" data-act="closeGh"></div><aside class="drawer" role="dialog" aria-label="Owner login"><div class="dhead"><h2>Owner login</h2><button class="x" data-act="closeGh" aria-label="Close">×</button></div>'+
   '<form id="li-form" class="dbody" autocomplete="on"><p class="note" style="margin:0">Log in to manage products, photos and orders.</p>'+
@@ -1460,7 +1503,7 @@ function tgLink(){toast("Connecting Telegram…");api("telegram",{method:"POST"}
   .catch(function(e){toast(e.code==="no_bot"?"Add TELEGRAM_BOT_TOKEN in Cloudflare first.":e.code==="no_chat"?"Open your bot in Telegram, press Start, then try again.":e.code==="no_kv"?"Connect the ORDERS storage in Cloudflare first.":"Couldn't reach Telegram. Try again.")})}
 function postOrder(){if(!onWeb()||!ui.order||ui.orderSent===ui.order)return;var t=totals(),f=ui.form||{};
   var items=cartLines().map(function(x){return{name:x.p.name,color:x.l.color||"",qty:x.l.qty,price:x.p.price}});if(!items.length)return;
-  api("order",{method:"POST",json:{id:ui.order,customer:{name:f.name||"",phone:f.phone||"",addr:f.addr||"",city:f.city||"",pin:f.pin||"",note:f.note||""},items:items,del:t.del}}).then(function(){ui.orderSent=ui.order}).catch(function(){})}
+  api("order",{method:"POST",json:{id:ui.order,customer:{name:f.name||"",phone:f.phone||"",addr:f.addr||"",city:f.city||"",pin:f.pin||"",note:f.note||""},items:items,del:t.del}}).then(function(){ui.orderSent=ui.order;if(ui.cust)custLoad()}).catch(function(){})}
 /* ---------- hero slider ---------- */
 var hero={k:0,timer:0,dur:6000};
 function setupHero(){var sl=app.querySelectorAll(".slide");hero.k=0;clearInterval(hero.timer);if(sl.length<2)return;
@@ -1589,6 +1632,7 @@ function renderLayer(){
   if(ui.view&&findP(ui.view))h+=viewHtml();
   if(ui.wish)h+=wishHtml();
   if(ui.ghLogin)h+=loginHtml();
+  if(ui.acct)h+=acctHtml();
   if(ui.bag)h+=bagHtml();
   if(ui.checkout)h+=checkoutHtml();
   if(ui.studio)h+=studioHtml();
@@ -1600,6 +1644,7 @@ function renderLayer(){
   layer.querySelectorAll(".drawer").forEach(function(d){if(d.dataset.keep)d.style.animation="none"});
   if(aid){var n=document.getElementById(aid);if(n)n.focus()}
   document.body.style.overflow=h?"hidden":"";
+  if(ui.acct)mountGoogle();
 }
 function viewHtml(){
   var p=findP(ui.view),ims=imgsOf(p),i=Math.min(ui.vi||0,Math.max(0,ims.length-1));
@@ -1645,7 +1690,7 @@ function checkoutHtml(){
     if(w)h+='<a class="btn gold" href="https://wa.me/'+esc(w)+'?text='+esc(encodeURIComponent(msg))+'" target="_blank" rel="noopener">Send order on WhatsApp</a>';
     h+='<button class="btn line" data-act="copy" data-v="'+esc(msg)+'">Copy order message</button>';
     if(s.instagram)h+='<a class="btn line" href="https://ig.me/m/'+esc(encodeURIComponent(s.instagram))+'" target="_blank" rel="noopener">Open Instagram DM</a>';
-    h+='<p class="note">Order ID <b>'+esc(ui.order)+'</b>. Keep it for any questions.</p>';
+    h+='<p class="note">Order ID <b>'+esc(ui.order)+'</b>. Keep it for any questions.'+(onWeb()?' You can track it any time from <b>My orders</b> (the person icon at the top) with this ID and your phone number.':'')+'</p>';
   }
   h+='</div><div class="dfoot">';
   if(st===1)h+='<button class="btn gold" data-act="toPay">Continue to payment · '+money(t.total)+'</button><button class="btn line" data-act="backBag">Back to bag</button>';
@@ -1810,6 +1855,9 @@ document.addEventListener("click",function(ev){
     case "down":{var ps2=draft.products,i2=ps2.indexOf(findP(id));if(i2>=0&&i2<ps2.length-1){var t2=ps2[i2+1];ps2[i2+1]=ps2[i2];ps2[i2]=t2;ui.dirty=true}break}
     case "dup":{var src2=findP(id);if(src2){var cp=JSON.parse(JSON.stringify(src2));cp.id=uid();cp.name=src2.name+" (copy)";draft.products.splice(draft.products.indexOf(src2)+1,0,cp);ui.dirty=true;toast("Copied. Edit the copy, then publish.")}break}
     case "ownerLogin":ui.ghLogin=true;ui.errors="";break;
+    case "acct":ui.acct=true;ui.bag=false;ui.wish=false;if(onWeb())custLoad();break;
+    case "closeAcct":ui.acct=false;ui.trk=null;ui.trkErr="";break;
+    case "custOut":api("customer",{method:"DELETE"}).catch(function(){}).then(function(){try{google.accounts.id.disableAutoSelect()}catch(e){}ui.cust=null;ui.custOrders=[];ui.custSaved=null;renderPage();renderLayer();toast("Signed out")});return;
     case "liMode":ui.liMode=b.getAttribute("data-v");ui.liSent=false;ui.errors="";break;
     case "liResend":ui.liSent=false;emailLogin();return;
     case "closeGh":ui.ghLogin=false;ui.errors="";break;
@@ -1835,7 +1883,7 @@ document.addEventListener("input",function(ev){
   if((k=t.getAttribute("data-price"))&&draft){var p=findP(k);if(p){p.price=Math.max(0,Math.round(Number(t.value)||0));delete p.checkPrice;markDirty()}}
 });
 function markDirty(){if(!ui.dirty){ui.dirty=true;var n=layer.querySelector(".dfoot .note");if(n)n.textContent="Unpublished changes. Customers see them after you publish.";var pb=layer.querySelector('[data-act="publish"]');if(pb)pb.disabled=false}}
-document.addEventListener("submit",function(ev){if(ev.target&&ev.target.id==="li-form"){ev.preventDefault();srvLogin()}});
+document.addEventListener("submit",function(ev){if(ev.target&&ev.target.id==="li-form"){ev.preventDefault();srvLogin()}if(ev.target&&ev.target.id==="trk-form"){ev.preventDefault();custTrack()}});
 document.addEventListener("change",function(ev){
   if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("data-ost")){var sel=ev.target,key=sel.getAttribute("data-ost"),val=sel.value;
     api("orders",{method:"PATCH",json:{key:key,status:val}}).then(function(){(ui.orders||[]).forEach(function(o){if(o.key===key)o.status=val});toast("Order updated");renderLayer()}).catch(function(){toast("Couldn't update. Try again.");loadOrders()});return}
