@@ -651,6 +651,11 @@ footer .mark{align-items:flex-start}footer .mark b{color:#fff}footer .mark i{col
 .oact{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.oact select{flex:1;min-width:180px;min-height:44px}.oact .btn{min-height:44px}
 #li-form .btn{width:100%;min-height:50px}
 #li-form .limode{display:flex;gap:8px;flex-wrap:wrap}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.srow.tch{grid-template-columns:56px minmax(0,1fr) auto}.srow.tch.off{opacity:.6}.srow.tch .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.tch-c{display:flex;align-items:center;gap:8px}.tch-col{width:40px;height:40px;border-radius:50%;overflow:hidden;border:1px solid var(--line);flex:none;cursor:pointer}.tch-col input{width:60px;height:60px;margin:-10px;border:0;padding:0;cursor:pointer}
+.tch-c select{min-height:40px;max-width:190px;border:1px solid var(--line);border-radius:10px;background:transparent;padding:0 8px;font:inherit;font-size:13px;color:inherit}
+@media(max-width:560px){.srow.tch{grid-template-columns:48px minmax(0,1fr)}.srow.tch .tch-c{grid-column:1/-1}}
 .flink{display:block;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;opacity:.85}.flink:hover{opacity:1;text-decoration:underline}
 .ico .n.dot{min-width:9px;width:9px;height:9px;padding:0;font-size:0;background:#3c8f5a}
 .who{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}.who img{width:40px;height:40px;border-radius:50%;object-fit:cover}.who div{flex:1;display:grid;min-width:0}.who span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
@@ -1240,7 +1245,8 @@ function intro(){
 
 /* ---------- v10: Touch the fabric — a live cloth you can drag ---------- */
 var FAB={jersey:{g:1.0,damp:.9935,wind:.75,bend:.55,spec:.35,sp:0,alpha:1,mk:0},satin:{g:.95,damp:.9965,wind:1.0,bend:.22,spec:1.25,sp:0,alpha:1,mk:1},shimmer:{g:.9,damp:.995,wind:1.1,bend:.38,spec:1.05,sp:1.3,alpha:1,mk:2},chiffon:{g:.6,damp:.988,wind:1.8,bend:.12,spec:.6,sp:.5,alpha:.88,mk:3}};
-function fabricOf(p){var t=[p.category,p.collection,p.name].join(" ").toLowerCase();return /chiffon|organza/.test(t)?"chiffon":/satin/.test(t)?"satin":/shimmer/.test(t)?"shimmer":"jersey"}
+var FABRICS={jersey:"Jersey",satin:"Satin",shimmer:"Shimmer",chiffon:"Chiffon & organza"};
+function fabricOf(p){if(p&&FABRICS[p.fabric])return p.fabric;var t=[p.category,p.collection,p.name].join(" ").toLowerCase();return /chiffon|organza/.test(t)?"chiffon":/satin/.test(t)?"satin":/shimmer/.test(t)?"shimmer":"jersey"}
 var TVS=["attribute vec3 p,n,g;attribute vec2 uv;uniform mat4 proj,view;varying vec3 vN,vP,vT;varying vec2 vUV;",
 "void main(){vN=n;vP=p;vT=g;vUV=uv;gl_Position=proj*view*vec4(p,1.0);}"].join("\n");
 var TFS=["precision highp float;varying vec3 vN,vP,vT;varying vec2 vUV;",
@@ -1352,10 +1358,15 @@ TouchCloth.prototype.draw=function(){var gl=this.gl,cv=this.cv,U=this.U,L=this.l
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,this.bI);gl.drawElements(gl.TRIANGLES,this.ni,gl.UNSIGNED_SHORT,0)};
 TouchCloth.prototype.destroy=function(){this.dead=true;this.on=false;if(this.io)this.io.disconnect();document.removeEventListener("visibilitychange",this.onVis);try{var x=this.gl.getExtension("WEBGL_lose_context");if(x)x.loseContext()}catch(e){}};
 var touchSim=null;
+var TOUCH_TXT={touchLbl:"Feel the drape",touchH:"Go on,",touchEm:"touch it.",touchP:"Grab the shawl, flick it, let it swing. Pick a colour and the fabric changes, from heavy jersey to floaty chiffon."};
+function touchTxt(s,k){var v=s&&s[k];return v==null||!String(v).trim()?TOUCH_TXT[k]:String(v)}
+function touchItems(v){var s=v.settings||{},all=v.products.filter(function(p){return p.swatch});
+  if(Array.isArray(s.touchIds)){var m=all.filter(function(p){return s.touchIds.indexOf(p.id)>=0});if(m.length)return m.slice(0,12)}return all.slice(0,12)}
+function touchFirst(v){var ps=touchItems(v),f=(v.settings||{}).touchFirst;return ps.filter(function(p){return p.id===f})[0]||ps.filter(function(p){return fabricOf(p)==="shimmer"})[0]||ps[0]}
 function touchHtml(v){
-  var ps=v.products.filter(function(p){return p.swatch}).slice(0,12);if(!ps.length)return "";
-  return '<section class="touch" id="touch" aria-label="Touch the fabric"><div class="wrap touch-in"><div class="touch-copy rv"><span class="lbl">Feel the drape</span><h2>Go on, <em>touch it.</em></h2>'+
-    '<p>Grab the shawl, flick it, let it swing. Pick a colour and the fabric changes, from heavy jersey to floaty chiffon.</p>'+
+  var s=v.settings||{};if(s.touchOff)return "";var ps=touchItems(v);if(!ps.length)return "";
+  return '<section class="touch" id="touch" aria-label="Touch the fabric"><div class="wrap touch-in"><div class="touch-copy rv"><span class="lbl">'+esc(touchTxt(s,"touchLbl"))+'</span><h2>'+esc(touchTxt(s,"touchH"))+' <em>'+esc(touchTxt(s,"touchEm"))+'</em></h2>'+
+    '<p>'+esc(touchTxt(s,"touchP"))+'</p>'+
     '<div class="touch-pick" role="group" aria-label="Choose a hijab">'+ps.map(function(p){return '<button class="sw" data-act="touchPick" data-id="'+esc(p.id)+'" aria-pressed="false" title="'+esc(p.name)+'" aria-label="'+esc(p.name+(p.colors?", "+String(p.colors).split(",")[0].trim():""))+'" style="--c:'+esc(/^#[0-9a-f]{6}$/i.test(colOf(p))?colOf(p):"#b08a5a")+'"></button>'}).join("")+'</div>'+
     '<div class="touch-now" aria-live="polite"></div></div>'+
     '<div class="touch-stage"><canvas class="touchgl" role="img" aria-label="A shawl hanging on a gold rail. Drag it to move it."></canvas><span class="touch-floor" aria-hidden="true"></span><span class="touch-hint" aria-hidden="true"><span class="hint-m">Drag the fabric</span><span class="hint-t">Swipe sideways across the fabric</span></span></div></div></section>';
@@ -1364,14 +1375,27 @@ function setupTouch(){
   if(touchSim){touchSim.destroy();touchSim=null}
   var cv=app.querySelector(".touchgl");if(!cv)return;
   var sim=new TouchCloth(cv);if(!sim.ok){cv.closest(".touch").classList.add("nogl");return}
-  touchSim=sim;var ps=view().products.filter(function(p){return p.swatch});var first=ps.filter(function(p){return fabricOf(p)==="shimmer"})[0]||ps[0];if(first)touchPick(first.id,true);
+  touchSim=sim;var first=touchFirst(view());if(first)touchPick(first.id,true);
   tintAll(retint);watchBuddy();
 }
 function touchPick(id,quiet){var p=findP(id);if(!p)return;if(touchSim)touchSim.setFabric(hexRGB(colOf(p)),fabricOf(p));
   app.querySelectorAll(".touch-pick .sw").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-id")===id))});
-  var nw=app.querySelector(".touch-now");if(nw)nw.innerHTML='<span class="lbl">'+esc(({jersey:"Jersey",satin:"Satin",shimmer:"Shimmer",chiffon:"Chiffon & organza"})[fabricOf(p)])+'</span><b>'+esc(p.name)+'</b><small>'+esc([String(p.colors||"").split(",")[0].trim(),money(p.price)].filter(Boolean).join(" · "))+'</small><span class="ctas"><button class="btn small" data-act="view" data-id="'+esc(p.id)+'">View</button>'+(p.inStock?'<button class="btn small line" data-act="add" data-id="'+esc(p.id)+'">Add to bag</button>':'')+'</span>';
+  var nw=app.querySelector(".touch-now");if(nw)nw.innerHTML='<span class="lbl">'+esc(FABRICS[fabricOf(p)])+'</span><b>'+esc(p.name)+'</b><small>'+esc([String(p.colors||"").split(",")[0].trim(),money(p.price)].filter(Boolean).join(" · "))+'</small><span class="ctas"><button class="btn small" data-act="view" data-id="'+esc(p.id)+'">View</button>'+(p.inStock?'<button class="btn small line" data-act="add" data-id="'+esc(p.id)+'">Add to bag</button>':'')+'</span>';
   if(!quiet&&touchSim)touchSim.kick()}
 /* ---------- v13: owner Photos tab — every photo and where it shows ---------- */
+function touchTabHtml(d){var s=d.settings,shown=touchItems(d).map(function(p){return p.id}),first=(touchFirst(d)||{}).id,on=!s.touchOff;
+  function inp(k,lab,area){var id="tt-"+k,v=s[k]==null?"":s[k];return '<div class="field"><label for="'+id+'">'+lab+'</label>'+(area?'<textarea id="'+id+'" data-s="'+k+'" placeholder="'+esc(TOUCH_TXT[k])+'">'+esc(v)+'</textarea>':'<input type="text" id="'+id+'" data-s="'+k+'" placeholder="'+esc(TOUCH_TXT[k])+'" value="'+esc(v)+'">')+'</div>'}
+  var h='<p class="note" style="margin:0">Control the “Go on, touch it” section with the 3D shawl: whether it shows, its words, which items appear as colour circles (up to 12), which one is hanging when the page opens, and each shawl’s colour and fabric. Then press Publish changes.</p>'+
+   '<div class="tcard"><div class="trow"><div><b>Show this section</b><br><small class="note">'+(on?'Customers see it on the home page.':'Hidden from customers.')+'</small></div><button class="chip" data-act="tchOn" aria-pressed="'+on+'">'+(on?'Shown':'Hidden')+'</button></div></div>'+
+   '<h3 class="pth">Words</h3><div class="tcard">'+inp("touchLbl","Small label")+'<div class="two">'+inp("touchH","Heading")+inp("touchEm","Heading, italic part")+'</div>'+inp("touchP","Text",1)+'<small class="note">Leave a box empty to use the original words.</small></div>'+
+   '<h3 class="pth">Items <span class="note">('+shown.length+' of 12 shown)</span></h3><p class="note" style="margin:0 0 8px">Circles appear in the same order as in Items &amp; prices; use the arrows there to reorder.</p>';
+  d.products.forEach(function(p){var sh=shown.indexOf(p.id)>=0,col=/^#[0-9a-f]{6}$/i.test(p.swatch||"")?p.swatch:"#b08a5a";
+    h+='<div class="srow tch'+(sh?'':' off')+'"><div class="thumb">'+pic(p)+'</div><div style="min-width:0"><b>'+esc(p.name)+'</b><br><small class="note">'+esc(String(p.colors||"").split(",")[0].trim())+'</small></div>'+
+     '<div class="tch-c"><label class="tch-col" title="Shawl colour"><input type="color" data-tsw="'+esc(p.id)+'" value="'+esc(col)+'" aria-label="Shawl colour for '+esc(p.name)+'"></label>'+
+     '<select data-tfab="'+esc(p.id)+'" aria-label="Fabric for '+esc(p.name)+'"><option value="">Fabric: auto ('+esc(FABRICS[fabricOf({name:p.name,category:p.category,collection:p.collection})])+')</option>'+Object.keys(FABRICS).map(function(k){return '<option value="'+k+'"'+(p.fabric===k?' selected':'')+'>'+esc(FABRICS[k])+'</option>'}).join("")+'</select></div>'+
+     '<div class="acts"><button class="chip" data-act="tchItem" data-id="'+esc(p.id)+'" aria-pressed="'+sh+'">'+(sh?'Shown':'Hidden')+'</button>'+(sh?'<button class="chip" data-act="tchFirst" data-id="'+esc(p.id)+'" aria-pressed="'+(first===p.id)+'">'+(first===p.id?'★ Opens first':'Open first')+'</button>':'')+'</div></div>'});
+  return h}
+function touchLive(id){var p=findP(id);if(!p)return;var sw=app.querySelector('.touch-pick .sw[data-id="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');if(sw){sw.style.setProperty("--c",colOf(p));touchPick(id,false)}}
 function photosTabHtml(d){
   var s=d.settings,ps=d.products,withImg=ps.filter(function(p){return imgsOf(p).length});
   var catFirst={};withImg.forEach(function(p){if(p.category&&!catFirst[p.category])catFirst[p.category]=p.id});
@@ -1708,7 +1732,7 @@ function orderMsg(){
 function studioHtml(){
   var d=draft,s=d.settings;
   var h='<div class="shade"></div><aside class="drawer wide" data-keep="1" role="dialog" aria-label="Manage store"><div class="dhead"><h2>Manage store</h2><button class="x" data-act="closeStudio" aria-label="Close">×</button></div>'+
-    '<div class="ctas" style="padding-top:14px;justify-content:space-between"><div class="tabs">'+(SRV?[["orders","Orders"]]:[]).concat([["products","Items & prices"],["pay","Payment QR"],["photos","All photos"],["text","Page text"],["shop","Shop details"]]).map(function(x){return '<button class="chip" data-act="tab" data-v="'+x[0]+'" aria-pressed="'+(ui.tab===x[0])+'">'+esc(x[1])+'</button>'}).join("")+'</div>'+
+    '<div class="ctas" style="padding-top:14px;justify-content:space-between"><div class="tabs">'+(SRV?[["orders","Orders"]]:[]).concat([["products","Items & prices"],["pay","Payment QR"],["photos","All photos"],["touch","3D shawl"],["text","Page text"],["shop","Shop details"]]).map(function(x){return '<button class="chip" data-act="tab" data-v="'+x[0]+'" aria-pressed="'+(ui.tab===x[0])+'">'+esc(x[1])+'</button>'}).join("")+'</div>'+
     (ui.tab==="products"?'<button class="btn small gold" data-act="newItem">+ Add item</button>':'')+'</div><div class="dbody">';
   if(ui.tab==="products"){
     var unset=d.products.filter(function(p){return p.checkPrice}).length;
@@ -1731,6 +1755,8 @@ function studioHtml(){
     h+=ordersHtml();
   }else if(ui.tab==="photos"){
     h+=photosTabHtml(d);
+  }else if(ui.tab==="touch"){
+    h+=touchTabHtml(d);
   }else{
     h+='<div class="two"><div class="field"><label for="s-name">Store name</label><input type="text" id="s-name" data-s="storeName" value="'+esc(s.storeName)+'"></div><div class="field"><label for="s-by">Byline</label><input type="text" id="s-by" data-s="byline" value="'+esc(s.byline)+'"></div></div>'+
       '<div class="field"><label for="s-tag">Small line above the name</label><input type="text" id="s-tag" data-s="tagline" value="'+esc(s.tagline)+'"></div>'+
@@ -1867,6 +1893,11 @@ document.addEventListener("click",function(ev){
     case "ordF":ui.ordF=b.getAttribute("data-v");break;
     case "tgLink":tgLink();lay=false;break;
     case "touchPick":touchPick(id);lay=false;break;
+    case "tchOn":draft.settings.touchOff=!draft.settings.touchOff;markDirty();page=true;break;
+    case "tchItem":{var ids=touchItems(draft).map(function(p){return p.id}),ix=ids.indexOf(id);
+      if(ix>=0){if(ids.length<=1){toast("Keep at least one item in this section.");lay=false;break}ids.splice(ix,1)}else{if(ids.length>=12){toast("Up to 12 items. Hide one first.");lay=false;break}ids.push(id)}
+      draft.settings.touchIds=draft.products.filter(function(p){return ids.indexOf(p.id)>=0}).map(function(p){return p.id});markDirty();page=true;break}
+    case "tchFirst":draft.settings.touchFirst=id;markDirty();page=true;break;
     default:return;
   }
   if(page)renderPage();
@@ -1879,6 +1910,8 @@ document.addEventListener("input",function(ev){
   if((k=t.getAttribute("data-arr"))&&draft){var arr=draft.settings[k];if(!Array.isArray(arr)||!arr.length){arr=(k==="chapters"?chaptersOf(draft.settings):stepsOf(draft.settings)).map(function(o){return JSON.parse(JSON.stringify(o))});draft.settings[k]=arr}arr[+t.getAttribute("data-i")][t.getAttribute("data-k")]=t.value;markDirty();return}
   if((k=t.getAttribute("data-f"))){ui.form[k]=t.value;try{sessionStorage.setItem("zanaah-form",JSON.stringify(ui.form))}catch(e){}return}
   if((k=t.getAttribute("data-e"))){ui.edit[k]=t.type==="checkbox"?t.checked:t.value;return}
+  if((k=t.getAttribute("data-tsw"))&&draft){var tp=findP(k);if(tp&&/^#[0-9a-f]{6}$/i.test(t.value)){tp.swatch=t.value;delete TINT[k];markDirty();touchLive(k)}return}
+  if((k=t.getAttribute("data-tfab"))&&draft){var fp=findP(k);if(fp){if(FABRICS[t.value])fp.fabric=t.value;else delete fp.fabric;markDirty();touchLive(k)}return}
   if((k=t.getAttribute("data-s"))&&draft){draft.settings[k]=t.getAttribute("data-num")?(Number(t.value)||0):t.value;markDirty();return}
   if((k=t.getAttribute("data-price"))&&draft){var p=findP(k);if(p){p.price=Math.max(0,Math.round(Number(t.value)||0));delete p.checkPrice;markDirty()}}
 });
